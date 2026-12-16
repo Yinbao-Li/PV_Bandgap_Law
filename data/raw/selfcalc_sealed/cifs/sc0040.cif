@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_CsGeI3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   8.11220360
+_cell_length_b   8.14147659
+_cell_length_c   9.49263933
+_cell_angle_alpha   64.92017796
+_cell_angle_beta   64.66931943
+_cell_angle_gamma   60.02990195
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   CsGeI3
+_chemical_formula_sum   'Cs2 Ge2 I6'
+_cell_volume   472.88329151
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Cs  Cs0  1  0.89398754  0.87830983  0.33805648  1
+  Cs  Cs1  1  0.11971650  0.11023157  0.65622768  1
+  Ge  Ge2  1  0.69926775  0.69076422  -0.08527678  1
+  Ge  Ge3  1  0.31319052  0.29828368  1.07982553  1
+  I  I4  1  0.57801605  0.59161110  0.74235345  1
+  I  I5  1  0.09264763  0.56889409  0.74268654  1
+  I  I6  1  0.60199014  0.08166078  0.74209994  1
+  I  I7  1  0.43511452  0.39701353  0.25203784  1
+  I  I8  1  0.41202001  0.90715707  0.25205811  1
+  I  I9  1  0.91999127  0.41893096  0.25259863  1

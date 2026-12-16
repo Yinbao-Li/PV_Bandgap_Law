@@ -1,0 +1,21 @@
+             law  hoip_fresh_poly  hoip_fresh_sd  jarvis_transfer_poly  jarvis_lofo_poly
+     geo A (old)            0.486          0.076                 0.589             0.546
+geo bridges+offc            0.503          0.060                 0.483             0.647
+               p            0.571          0.058                 0.368             0.380
+           p_rel            0.570          0.065                 0.375             0.382
+            p_bx            0.513          0.057                 0.339             0.360
+            p_bb            0.506          0.059                 0.244             0.080
+      p_rel+offc            0.564          0.072                 0.510             0.457
+       p_bx+offc            0.509          0.072                 0.525             0.472
+          p+offc            0.560          0.063                 0.525             0.490
+
+HOIP   within-formula rho(p        , gap): median -0.65, negative 152/176
+HOIP   within-formula rho(p_rel    , gap): median -0.66, negative 152/176
+HOIP   within-formula rho(p_bx     , gap): median -0.63, negative 151/176
+HOIP   within-formula rho(p_bb     , gap): median -0.63, negative 147/176
+HOIP   within-formula rho(bBXB_mean, gap): median -0.70, negative 147/171
+JARVIS within-formula rho(p        , gap): median -0.71, negative 11/13
+JARVIS within-formula rho(p_rel    , gap): median -0.80, negative 11/13
+JARVIS within-formula rho(p_bx     , gap): median -0.80, negative 11/13
+JARVIS within-formula rho(p_bb     , gap): median -0.70, negative 10/13
+JARVIS within-formula rho(bBXB_mean, gap): median -0.77, negative 10/13

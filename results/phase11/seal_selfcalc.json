@@ -1,0 +1,50 @@
+{
+ "created": "2026-12-14T03:33:49",
+ "candidates": 398,
+ "featurised_ok": 398,
+ "duplicates_of_dev": 161,
+ "retained_structures": 237,
+ "retained_formulas": 27,
+ "per_formula": {
+  "count": 27.0,
+  "mean": 8.8,
+  "std": 2.4,
+  "min": 5.0,
+  "25%": 7.5,
+  "50%": 9.0,
+  "75%": 9.5,
+  "max": 14.0
+ },
+ "natoms": {
+  "count": 237.0,
+  "mean": 11.5,
+  "std": 5.5,
+  "min": 5.0,
+  "25%": 10.0,
+  "50%": 10.0,
+  "75%": 20.0,
+  "max": 20.0
+ },
+ "conn_links_B": {
+  "0.0": 38,
+  "1.0": 4,
+  "2.0": 9,
+  "3.0": 3,
+  "4.0": 39,
+  "5.0": 13,
+  "6.0": 131
+ },
+ "B": {
+  "Ge": 100,
+  "Pb": 73,
+  "Sn": 64
+ },
+ "X": {
+  "I": 86,
+  "Cl": 80,
+  "Br": 71
+ },
+ "from_rattled_restart": 169,
+ "sha256_retained_ids": "2b6e26f21e18b60e642d18ff215c9b03170bb598a4821e6985b1ebf785541788",
+ "sha256_cifs": "fcd76f249c3a9eff8dd97afea8eb490ae1d39bb31c9ecdc0d3df86130c019cd3"
+}

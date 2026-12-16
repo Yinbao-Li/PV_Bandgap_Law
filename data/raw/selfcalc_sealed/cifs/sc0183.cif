@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_KPbBr3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   11.63291096
+_cell_length_b   8.33388490
+_cell_length_c   8.10642578
+_cell_angle_alpha   61.02786907
+_cell_angle_beta   45.81878587
+_cell_angle_gamma   44.17202352
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KPbBr3
+_chemical_formula_sum   'K2 Pb2 Br6'
+_cell_volume   392.53417985
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.26834439  0.47826657  0.49360560  1
+  K  K1  1  0.76900675  0.47819298  0.49303640  1
+  Pb  Pb2  1  0.97895277  0.89728079  0.07348487  1
+  Pb  Pb3  1  0.47902012  0.89757089  0.07319105  1
+  Br  Br4  1  0.20595970  0.39766177  -0.01416007  1
+  Br  Br5  1  0.83936561  0.76431003  0.57270511  1
+  Br  Br6  1  0.33788696  0.76448358  -0.01164647  1
+  Br  Br7  1  0.70250027  0.39858615  0.20851639  1
+  Br  Br8  1  0.61950726  0.98334745  0.20652015  1
+  Br  Br9  1  0.11992795  0.98384249  0.57321700  1

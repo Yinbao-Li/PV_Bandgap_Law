@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_CsGeCl3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   6.10644147
+_cell_length_b   7.23385445
+_cell_length_c   8.83578237
+_cell_angle_alpha   90.00000000
+_cell_angle_beta   113.86049068
+_cell_angle_gamma   90.00000000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   CsGeCl3
+_chemical_formula_sum   'Cs2 Ge2 Cl6'
+_cell_volume   356.94590956
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Cs  Cs0  1  0.12920150  0.75000000  0.80273958  1
+  Cs  Cs1  1  0.87079850  0.25000000  0.19726042  1
+  Ge  Ge2  1  0.43939376  0.75000000  0.39622804  1
+  Ge  Ge3  1  0.56060624  0.25000000  0.60377196  1
+  Cl  Cl4  1  0.37245782  -0.00925143  0.20235875  1
+  Cl  Cl5  1  0.62754218  0.49074857  0.79764125  1
+  Cl  Cl6  1  -0.04553401  0.25000000  0.61930697  1
+  Cl  Cl7  1  1.04553401  0.75000000  0.38069303  1
+  Cl  Cl8  1  0.62754218  1.00925143  0.79764125  1
+  Cl  Cl9  1  0.37245782  0.50925143  0.20235875  1

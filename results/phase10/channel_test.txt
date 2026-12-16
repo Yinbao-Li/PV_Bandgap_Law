@@ -1,0 +1,41 @@
+hoip   within-formula median rho {'p~d_BX': -0.16, 'p~gap': -0.65, 'p_shape~gap': -0.63, 'd_BX~gap': -0.01, 'BXB_mean~gap': -0.71, 'p_shape~BXB_mean': 0.71}
+jarvis within-formula median rho {'p~d_BX': -0.6, 'p~gap': -0.71, 'p_shape~gap': -0.8, 'd_BX~gap': 0.6, 'BXB_mean~gap': -0.77, 'p_shape~BXB_mean': 0.8}
+mp     within-formula median rho {'p~d_BX': -0.57, 'p~gap': -0.5, 'p_shape~gap': -0.55, 'd_BX~gap': 0.71, 'BXB_mean~gap': -1.0, 'p_shape~BXB_mean': 0.74}
+alex   within-formula median rho {'p~d_BX': -0.4, 'p~gap': -0.29, 'p_shape~gap': -0.25, 'd_BX~gap': 0.2, 'BXB_mean~gap': -0.41, 'p_shape~BXB_mean': 0.65}
+
+LODO over 4 datasets, top 15 by worst case:
+                             terms  hoip  jarvis    mp  alex   min  mean
+     d_BX+BX_offc+cos_half+links_B 0.541   0.668 0.699 0.434 0.434 0.586
+BX_offc+BXB_mean+cos_half+f_bridge 0.543   0.737 0.686 0.432 0.432 0.599
+ BX_offc+BXB_mean+cos_half+links_B 0.579   0.715 0.685 0.430 0.430 0.602
+     d_BX+BX_offc+BXB_mean+links_B 0.524   0.654 0.696 0.423 0.423 0.574
+    d_BX+BX_offc+BXB_mean+cos_half 0.562   0.722 0.673 0.423 0.423 0.595
+         BX_offc+BXB_mean+cos_half 0.564   0.722 0.673 0.423 0.423 0.596
+          BX_offc+cos_half+links_B 0.520   0.635 0.676 0.417 0.417 0.562
+BX_offc+BB_shape+BXB_mean+cos_half 0.537   0.725 0.673 0.409 0.409 0.586
+    d_BX+cos_half+links_B+f_bridge 0.406   0.711 0.736 0.418 0.406 0.568
+          BX_offc+BXB_mean+links_B 0.501   0.617 0.669 0.405 0.405 0.548
+             d_BX+BX_offc+cos_half 0.488   0.646 0.670 0.404 0.404 0.552
+                  BX_offc+cos_half 0.493   0.644 0.669 0.404 0.404 0.553
+   d_BX+BXB_mean+cos_half+f_bridge 0.497   0.760 0.671 0.403 0.403 0.583
+         BX_offc+cos_half+f_bridge 0.465   0.651 0.677 0.398 0.398 0.548
+                  BX_offc+BXB_mean 0.472   0.627 0.664 0.391 0.391 0.539
+ref p 0.421 0.355 0.367 -0.104 -0.104 0.26
+ref p_shape 0.35 0.336 0.347 -0.204 -0.204 0.207
+ref p_shape+d_BX 0.352 0.327 0.35 -0.175 -0.175 0.214
+ref p_shape+d_BX+BX_offc 0.222 0.513 0.559 -0.025 -0.025 0.318
+ref BX_offc+BXB_mean 0.472 0.627 0.664 0.391 0.391 0.539
+ref BX_offc+BB_min 0.427 0.55 0.596 0.226 0.226 0.45
+ref p+BX_offc+BB_min 0.458 0.57 0.61 0.216 0.216 0.464
+ref p_shape+d_BX+BX_offc+BB_min 0.423 0.574 0.611 0.205 0.205 0.453
+
+best with topology:
+                             terms  hoip  jarvis    mp  alex   min  mean
+pw_shape+BX_offc+BXB_mean+cos_half 0.568   0.726 0.681 0.359 0.359 0.584
+ p_shape+BX_offc+BXB_mean+cos_half 0.570   0.726 0.684 0.353 0.353 0.583
+       p+BX_offc+BXB_mean+cos_half 0.576   0.726 0.687 0.347 0.347 0.584
+best without topology:
+                             terms  hoip  jarvis    mp  alex   min  mean
+     d_BX+BX_offc+cos_half+links_B 0.541   0.668 0.699 0.434 0.434 0.586
+BX_offc+BXB_mean+cos_half+f_bridge 0.543   0.737 0.686 0.432 0.432 0.599
+ BX_offc+BXB_mean+cos_half+links_B 0.579   0.715 0.685 0.430 0.430 0.602

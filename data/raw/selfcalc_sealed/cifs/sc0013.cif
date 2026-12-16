@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_CsGeBr3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   20.84344267
+_cell_length_b   9.81175597
+_cell_length_c   9.75462158
+_cell_angle_alpha   144.89800286
+_cell_angle_beta   152.40385026
+_cell_angle_gamma   27.64327072
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   CsGeBr3
+_chemical_formula_sum   'Cs2 Ge2 Br6'
+_cell_volume   423.65908009
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Cs  Cs0  1  0.59772942  0.02157350  0.97146985  1
+  Cs  Cs1  1  0.41058167  0.97641343  0.03523286  1
+  Ge  Ge2  1  0.92119815  1.01388895  0.06757995  1
+  Ge  Ge3  1  0.08532252  0.05563949  1.00658958  1
+  Br  Br4  1  0.26290566  0.72850501  0.27451410  1
+  Br  Br5  1  0.74319287  0.27048258  0.72854138  1
+  Br  Br6  1  0.91963732  0.44294062  0.49378745  1
+  Br  Br7  1  0.08806332  0.48085878  0.43446379  1
+  Br  Br8  1  0.34186695  0.83936885  0.14670454  1
+  Br  Br9  1  0.66556482  0.15841130  0.85825834  1

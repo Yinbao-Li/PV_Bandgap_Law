@@ -1,0 +1,31 @@
+pre-registration created 2026-12-11T09:49:15
+
+=== alexandria pbe: 5152 fetched, 1437 in A domain; hull field ['_alexandria_hull_distance']
+removed 92 structures matching JARVIS/MP development structures
+
+[pbe ehull<=0.1] 698 structures, 97 polymorph formulas; A {'Rb': 138, 'K': 134, 'Tl': 126, 'In': 98, 'Cs': 77, 'Na': 46, 'Ag': 31, 'Li': 27}; B {'Sn': 319, 'Ge': 191, 'Pb': 188}
+[pbe ehull<=0.1] L1_topo3  strict polymorph R2 +0.109   corr^2 0.221
+[pbe ehull<=0.1] L0_geo2   strict polymorph R2 +0.121   corr^2 0.239
+[pbe ehull<=0.1] L2_p      strict polymorph R2 -0.254   corr^2 0.041
+[pbe ehull<=0.1] L3_angle  strict polymorph R2 +0.191   corr^2 0.199
+[pbe ehull<=0.1] L4_geo2b  strict polymorph R2 +0.315   corr^2 0.339
+[pbe ehull<=0.1] L1_topo3 - L0_geo2 polymorph R2: -0.012  95% CI [-0.082, +0.049]  -> topology not shown general
+[pbe ehull<=0.1] within-formula sign test p vs gap: 58/97 negative (median rho -0.20, binomial p 0.067)
+
+[pbe all] 929 structures, 101 polymorph formulas; A {'Rb': 183, 'K': 178, 'Tl': 153, 'In': 124, 'Cs': 99, 'Na': 73, 'Li': 57, 'Ag': 34}; B {'Sn': 412, 'Ge': 275, 'Pb': 242}
+[pbe all] L1_topo3  strict polymorph R2 +0.325   corr^2 0.325
+[pbe all] L0_geo2   strict polymorph R2 +0.319   corr^2 0.326
+[pbe all] L2_p      strict polymorph R2 +0.001   corr^2 0.064
+[pbe all] L3_angle  strict polymorph R2 +0.149   corr^2 0.150
+[pbe all] L4_geo2b  strict polymorph R2 +0.318   corr^2 0.318
+[pbe all] L1_topo3 - L0_geo2 polymorph R2: +0.006  95% CI [-0.026, +0.042]  -> topology not shown general
+[pbe all] within-formula sign test p vs gap: 78/101 negative (median rho -0.42, binomial p 3.6e-08)
+
+=== alexandria pbesol: 765 fetched, 329 in A domain; hull field ['_alexandria_hull_distance', '_alexandria_scan_hull_distance']
+removed 82 structures matching JARVIS/MP development structures
+
+[pbesol ehull<=0.1] 0 structures, 0 polymorph formulas; A {}; B {}
+too few formulas
+
+[pbesol all] 0 structures, 0 polymorph formulas; A {}; B {}
+too few formulas

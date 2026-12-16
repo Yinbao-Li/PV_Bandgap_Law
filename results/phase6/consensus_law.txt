@@ -1,0 +1,57 @@
+                 r2               r2_poly              
+split         group loo_Sn random   group loo_Sn random
+law                                                    
+comp          0.747  0.463  0.779  -0.011 -0.013 -0.007
+geo           0.881  0.768  0.891   0.515  0.477  0.502
+geo1          0.835  0.541  0.846   0.495  0.441  0.491
+geo_angle_BB  0.835  0.540  0.846   0.506  0.440  0.506
+hybrid        0.897  0.807  0.908   0.617  0.607  0.617
+topo          0.843  0.576  0.859   0.598  0.571  0.607
+topo1         0.843  0.575  0.859   0.597  0.571  0.606
+     a            b  split  metric    diff      p  positive
+  topo          geo  group      r2 -0.0382 0.0020         0
+  topo          geo  group r2_poly  0.0834 0.0020        10
+  topo          geo random      r2 -0.0324 0.0020         0
+  topo          geo random r2_poly  0.1049 0.0020        10
+ topo1          geo  group      r2 -0.0383 0.0020         0
+ topo1          geo  group r2_poly  0.0825 0.0020        10
+ topo1          geo random      r2 -0.0321 0.0020         0
+ topo1          geo random r2_poly  0.1034 0.0020        10
+ topo1         geo1  group      r2  0.0072 0.0059         9
+ topo1         geo1  group r2_poly  0.1021 0.0020        10
+ topo1         geo1 random      r2  0.0133 0.0098         8
+ topo1         geo1 random r2_poly  0.1150 0.0020        10
+ topo1 geo_angle_BB  group      r2  0.0077 0.0020        10
+ topo1 geo_angle_BB  group r2_poly  0.0908 0.0020        10
+ topo1 geo_angle_BB random      r2  0.0136 0.0098         8
+ topo1 geo_angle_BB random r2_poly  0.0998 0.0020        10
+ topo1         topo  group      r2 -0.0001 0.3223         3
+ topo1         topo  group r2_poly -0.0010 0.0273         1
+ topo1         topo random      r2  0.0003 0.4922         6
+ topo1         topo random r2_poly -0.0015 0.1055         2
+  topo         comp  group      r2  0.0961 0.0020        10
+  topo         comp  group r2_poly  0.6092 0.0020        10
+  topo         comp random      r2  0.0804 0.0020        10
+  topo         comp random r2_poly  0.6141 0.0020        10
+hybrid          geo  group      r2  0.0157 0.0020        10
+hybrid          geo  group r2_poly  0.1023 0.0020        10
+hybrid          geo random      r2  0.0167 0.0020        10
+hybrid          geo random r2_poly  0.1143 0.0020        10
+hybrid         topo  group      r2  0.0539 0.0020        10
+hybrid         topo  group r2_poly  0.0189 0.1055         8
+hybrid         topo random      r2  0.0491 0.0020        10
+hybrid         topo random r2_poly  0.0094 0.2754         7
+comp -3.659*1 + +0.363*sqrt(vol_fu/Z_X) + +1.566*EN_X + +0.692*EN_B
+   per-sd effect: sqrt(vol_fu/Z_X) +0.229±0.024, EN_X +0.748±0.023, EN_B +0.113±0.013
+topo -2.765*1 + +0.496*sqrt(vol_fu/Z_X) + +1.254*EN_X + +0.806*EN_B + -1.016*<pers>_BH1 + +0.236*<edge_ratio/death>_BH1
+   per-sd effect: sqrt(vol_fu/Z_X) +0.313±0.020, EN_X +0.599±0.026, EN_B +0.131±0.009, <pers>_BH1 -0.302±0.013, <edge_ratio/death>_BH1 +0.020±0.017
+topo1 -2.704*1 + +0.485*sqrt(vol_fu/Z_X) + +1.284*EN_X + +0.808*EN_B + -1.050*<pers>_BH1
+   per-sd effect: sqrt(vol_fu/Z_X) +0.306±0.019, EN_X +0.613±0.022, EN_B +0.132±0.009, <pers>_BH1 -0.312±0.010
+geo -1.706*1 + +0.233*sqrt(vol_fu/Z_X) + +1.453*EN_X + +1.575*EN_B + +1.711*BX_offc + -1.097*log(BXB_min)
+   per-sd effect: sqrt(vol_fu/Z_X) +0.147±0.021, EN_X +0.694±0.022, EN_B +0.256±0.012, BX_offc +0.314±0.015, log(BXB_min) -0.325±0.012
+geo1 -2.321*1 + +0.475*sqrt(vol_fu/Z_X) + +1.456*EN_X + +0.701*EN_B + -0.010*BXB_mean
+   per-sd effect: sqrt(vol_fu/Z_X) +0.300±0.020, EN_X +0.695±0.023, EN_B +0.114±0.010, BXB_mean -0.283±0.012
+geo_angle_BB -2.023*1 + +0.492*sqrt(vol_fu/Z_X) + +1.373*EN_X + +0.714*EN_B + -0.008*BXB_mean + -0.070*BB_min
+   per-sd effect: sqrt(vol_fu/Z_X) +0.311±0.020, EN_X +0.656±0.032, EN_B +0.116±0.011, BXB_mean -0.233±0.035, BB_min -0.063±0.035
+hybrid -5.202*1 + +0.304*sqrt(vol_fu/Z_X) + +1.101*EN_X + +1.689*EN_B + -0.660*<pers>_BH1 + +1.626*<edge_ratio/death>_BH1 + +1.812*BX_offc + -0.316*log(BXB_min)
+   per-sd effect: sqrt(vol_fu/Z_X) +0.192±0.017, EN_X +0.526±0.026, EN_B +0.275±0.011, <pers>_BH1 -0.196±0.019, <edge_ratio/death>_BH1 +0.138±0.019, BX_offc +0.332±0.014, log(BXB_min) -0.093±0.025

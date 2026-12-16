@@ -1,0 +1,60 @@
+v2 final test (pre-registration sha256 5d4b1bdc45757a6c09045e234b8a00a457f059363328491e9eae19ea6d85c7e1)
+sealed: 237 retained with QE records -> 235 structures / 27 formulas after inclusion
+
+law  R2  [95% CI]  scale-free r2
+P1   0.416 [ 0.223,  0.567]  0.423   W+BX_offc
+P2   0.407 [ 0.296,  0.509]  0.407   W
+C1   0.347 [-0.240,  0.693]  0.443   BX_offc+BXB_mean
+C2  -0.261 [-0.748,  0.114]  0.083   BX_offc+BB_min
+C3  -0.262 [-0.693,  0.090]  0.082   p+BX_offc+BB_min
+C4   0.288 [ 0.075,  0.467]  0.327   W+BX_offc+p_shape
+C5  -0.571 [-0.904, -0.303]  0.005   p
+
+hypotheses:
+H1: {"R2": 0.416198446867308, "CI95": [0.2232933934516125, 0.5671561240850477], "pass_": true}
+H2: {"neg": 26, "n": 27, "median_rho": -0.6234685568211282, "p": 2.086162567138672e-07, "pass_": true}
+H3: {"slope": -1.0002120730595727, "CI95": [-1.1351249560188625, -0.8630614660716026], "PI": [-1.1843865084494418, -0.7965521651989029], "pass_": true}
+H4_C3-C2: {"dR2": -0.0010816649691187674, "CI90": [-0.06932567964887314, 0.07362925309511312], "CI95": [-0.08446970640104598, 0.08974741689346818], "verdict": "inconclusive"}
+H4_C4-P1: {"dR2": -0.12801377183300333, "CI90": [-0.16550355714485807, -0.09386894274134013], "CI95": [-0.1721231407993249, -0.0881996799708532], "verdict": "loss"}
+
+secondary: sensitivity grid (R2)
+  W_m1_n2_links                    0.474
+  W_m1_n3.5_links                  0.469
+  W_m1_n2_links+BX_offc            0.445
+  W_m1_n3.5_links+BX_offc          0.441
+  W_m1_n0_links                    0.431
+  W_m2_n2_links+BX_offc            0.416
+  W_m2_n3.5_links+BX_offc          0.408
+  W_m2_n2_links                    0.407
+  W_m1_n0_links+BX_offc            0.399
+  W_m2_n3.5_links                  0.398
+  W_m2_n0_links+BX_offc            0.387
+  W_m2_n0_links                    0.379
+  W_m4_n2_links+BX_offc            0.351
+  W_m4_n3.5_links+BX_offc          0.346
+  W_m1_n0_none                     0.337
+  W_m1_n2_none                     0.331
+  W_m4_n0_links+BX_offc            0.331
+  W_m1_n2_none+BX_offc             0.314
+  W_m1_n0_none+BX_offc             0.313
+  W_m2_n2_none+BX_offc             0.312
+  W_m2_n0_none+BX_offc             0.309
+  W_m2_n2_none                     0.292
+  W_m2_n0_none                     0.291
+  W_m4_n2_links                    0.291
+  W_m1_n3.5_none                   0.290
+  W_m4_n3.5_links                  0.288
+  W_m2_n3.5_none+BX_offc           0.285
+  W_m1_n3.5_none+BX_offc           0.283
+  W_m4_n2_none+BX_offc             0.274
+  W_m4_n0_links                    0.268
+  W_m4_n0_none+BX_offc             0.266
+  W_m4_n3.5_none+BX_offc           0.261
+  W_m2_n3.5_none                   0.261
+  W_m4_n2_none                     0.203
+  W_m4_n3.5_none                   0.194
+  W_m4_n0_none                     0.190
+
+secondary: regimes - fixed-dim formulas 2, mixed 25
+  fixed-dim: P1 0.208, P2 0.021, C1 0.548, C2 -0.431, C3 -0.381, C4 0.188, C5 -1.862
+  mixed-dim: P1 0.423, P2 0.420, C1 0.340, C2 -0.255, C3 -0.258, C4 0.292, C5 -0.526

@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_RbGeI3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   8.11689764
+_cell_length_b   8.16538237
+_cell_length_c   9.33229518
+_cell_angle_alpha   63.81082805
+_cell_angle_beta   63.36501200
+_cell_angle_gamma   59.53673737
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   RbGeI3
+_chemical_formula_sum   'Rb2 Ge2 I6'
+_cell_volume   457.80141908
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Rb  Rb0  1  0.88645368  0.87877857  0.35125239  1
+  Rb  Rb1  1  0.11452007  0.12247964  0.63660345  1
+  Ge  Ge2  1  0.68883980  0.69270542  -0.08337277  1
+  Ge  Ge3  1  0.31047280  0.30923589  1.07101490  1
+  I  I4  1  0.53694966  0.63705680  0.73637851  1
+  I  I5  1  0.08290788  0.53629884  0.73742395  1
+  I  I6  1  0.63304054  0.08273145  0.73392999  1
+  I  I7  1  0.46366092  0.36455129  0.25077879  1
+  I  I8  1  0.36738091  0.91908021  0.25323333  1
+  I  I9  1  0.91667389  0.46501833  0.25132349  1

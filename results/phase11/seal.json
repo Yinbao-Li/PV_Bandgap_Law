@@ -1,0 +1,29 @@
+{
+ "created": "2026-12-14T02:37:59",
+ "featurised": 400,
+ "in_domain": 115,
+ "duplicates_of_dev": 107,
+ "retained_structures": 4,
+ "retained_formulas": 2,
+ "A": {
+  "Cs": 4
+ },
+ "B": {
+  "Sn": 2,
+  "Pb": 2
+ },
+ "conn_links_B": {
+  "2.0": 2,
+  "4.0": 2
+ },
+ "sha256_targets": "eccca866d6d9942b6a14ec3f6b5bc5eefaf457748c475a2fd08cef3b8ef7bbd1",
+ "sha256_retained_ids": "21ae93f93dec174e46adf212eb2823a87ed821a3d8a282947c492d6f7b490474",
+ "target_columns": [
+  "id",
+  "Egap",
+  "Egap_type",
+  "enthalpy_formation_atom",
+  "spacegroup_relax",
+  "prototype"
+ ]
+}

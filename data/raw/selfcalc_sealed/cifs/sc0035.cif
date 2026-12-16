@@ -1,0 +1,46 @@
+# generated using pymatgen
+data_CsGeI3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   4.71861664
+_cell_length_b   10.63139565
+_cell_length_c   17.71392755
+_cell_angle_alpha   90.21359394
+_cell_angle_beta   89.35268344
+_cell_angle_gamma   90.05788785
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   CsGeI3
+_chemical_formula_sum   'Cs4 Ge4 I12'
+_cell_volume   888.56438259
+_cell_formula_units_Z   4
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Cs  Cs0  1  0.73430380  0.07280488  0.32968794  1
+  Cs  Cs1  1  0.25441589  0.92653147  0.67040804  1
+  Cs  Cs2  1  0.72543982  0.57283174  0.17018573  1
+  Cs  Cs3  1  0.25040481  0.42724355  0.82903673  1
+  Ge  Ge4  1  0.29879053  0.15551965  0.06050303  1
+  Ge  Ge5  1  0.80035654  0.84436186  0.93948189  1
+  Ge  Ge6  1  0.16854776  0.65655073  0.43998385  1
+  Ge  Ge7  1  0.81597501  0.34166137  0.55987531  1
+  I  I8  1  0.76301592  0.72040608  0.79599115  1
+  I  I9  1  0.25102270  0.27951324  0.20431317  1
+  I  I10  1  0.76036719  0.47931989  0.39558207  1
+  I  I11  1  0.22435315  0.51913460  0.60434740  1
+  I  I12  1  0.71001023  0.98019110  0.10478130  1
+  I  I13  1  0.19783915  0.67594852  -0.00115608  1
+  I  I14  1  0.22677936  0.17485369  0.50059201  1
+  I  I15  1  0.75851895  0.82278009  0.49914264  1
+  I  I16  1  0.21232261  0.77926944  0.29526798  1
+  I  I17  1  0.70119031  0.32366761  1.00105734  1
+  I  I18  1  0.21764594  0.01988680  0.89546165  1
+  I  I19  1  0.76766686  0.21976591  0.70420824  1

@@ -1,0 +1,5 @@
+# Store every file byte-for-byte (no CRLF conversion) so that the SHA-256 checksums
+# frozen in the pre-registrations still match after a clone on any operating system.
+* -text
+*.py diff=python
+*.md diff=markdown

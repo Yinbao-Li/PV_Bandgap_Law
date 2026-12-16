@@ -1,0 +1,46 @@
+# generated using pymatgen
+data_KGeCl3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   7.53054008
+_cell_length_b   7.83271293
+_cell_length_c   10.78532330
+_cell_angle_alpha   90.19767975
+_cell_angle_beta   89.66559159
+_cell_angle_gamma   90.19698000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KGeCl3
+_chemical_formula_sum   'K4 Ge4 Cl12'
+_cell_volume   636.14919731
+_cell_formula_units_Z   4
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.96820064  0.91691373  0.25054846  1
+  K  K1  1  0.02613197  0.07647777  0.76001187  1
+  K  K2  1  0.47066472  0.58242511  0.74374789  1
+  K  K3  1  0.52237446  0.41759048  0.23171003  1
+  Ge  Ge4  1  0.51785292  -0.02489629  -0.00881767  1
+  Ge  Ge5  1  0.02960617  0.48365286  0.01247960  1
+  Ge  Ge6  1  0.49979600  -0.00945246  0.47798135  1
+  Ge  Ge7  1  -0.00175906  0.50259063  0.52301211  1
+  Cl  Cl8  1  0.11481051  0.53043337  0.22355346  1
+  Cl  Cl9  1  0.87306372  0.46035267  0.72488354  1
+  Cl  Cl10  1  0.61720858  0.96692617  0.77987182  1
+  Cl  Cl11  1  0.37084223  0.03208001  0.27847124  1
+  Cl  Cl12  1  0.86380375  0.22659778  0.05898704  1
+  Cl  Cl13  1  0.24343809  0.83352682  0.94432518  1
+  Cl  Cl14  1  0.29565705  0.33352083  0.95419799  1
+  Cl  Cl15  1  0.67154366  0.71792129  0.04689351  1
+  Cl  Cl16  1  0.14689985  0.76490791  0.57498139  1
+  Cl  Cl17  1  0.75068092  0.16876142  0.43226194  1
+  Cl  Cl18  1  0.64861392  0.72914622  0.42354765  1
+  Cl  Cl19  1  0.25106790  0.32657220  0.56398070  1

@@ -1,0 +1,15 @@
+33 structures / 6 formulas with SR and SOC gaps
+SOC shift by formula (mean, s.d. across polymorphs, eV):
+          mean    std  count
+formula                     
+CsPbBr3 -0.572  0.075      6
+CsPbCl3 -0.626  0.100      6
+CsPbI3  -0.645  0.100      4
+CsSnBr3 -0.069  0.017      4
+CsSnCl3 -0.069  0.037      6
+CsSnI3  -0.182  0.039      7
+centred gaps: r(SR, SOC) = 0.991; r(SSSP-PBE, SR-NC) = 0.999; s.d. ratio SOC/SR = 1.040
+W slope with gap_sr: -1.752 eV [-2.668, -1.385]
+W slope with gap_soc: -1.812 eV [-2.642, -1.431]
+R2 of frozen v2 P2 (-1.030*W) on gap_sr: 0.614
+R2 of frozen v2 P2 (-1.030*W) on gap_soc: 0.596

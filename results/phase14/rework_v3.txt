@@ -1,0 +1,29 @@
+Phase 14a: law improvement on five development datasets
+hoip    1344 structures / 190 formulas
+jarvis    84 structures / 25 formulas
+mp        89 structures / 34 formulas
+alex     789 structures / 98 formulas
+self     235 structures / 27 formulas
+
+LODO (5 datasets, equal weights), polymorph R2:
+                  law  hoip  jarvis    mp  alex  self   min  mean
+      W+offc+BXB_mean 0.527   0.673 0.644 0.486 0.465 0.465 0.559
+   W1+offc_lp+offc_pb 0.452   0.609 0.620 0.494 0.452 0.452 0.525
+              W1+offc 0.449   0.611 0.613 0.496 0.445 0.445 0.523
+    W+offc_lp+offc_pb 0.489   0.649 0.623 0.532 0.423 0.423 0.543
+            W+offc_lp 0.488   0.649 0.628 0.531 0.421 0.421 0.543
+       W+offc (v2 P1) 0.489   0.652 0.614 0.536 0.416 0.416 0.541
+W+offc_lp+offc_pb+dim 0.495   0.660 0.631 0.524 0.413 0.413 0.545
+           W+offc+dim 0.495   0.661 0.620 0.529 0.408 0.408 0.543
+                    W 0.476   0.624 0.540 0.454 0.407 0.407 0.500
+
+hierarchical slopes (single and in W+offc_lp+offc_pb):
+           term  b_hoip  b_jarvis    b_mp  b_alex  b_self      mu  se_mu    tau     I2   PI_lo   PI_hi  sign_stable
+              W -0.8946   -1.0488 -1.0460 -1.1096 -1.0002 -0.9806 0.0427 0.0418 0.1857 -1.0977 -0.8635         True
+             W1 -0.9773   -1.0982 -1.1503 -1.0968 -1.0303 -1.0240 0.0364 0.0000 0.0000 -1.0954 -0.9526         True
+        BX_offc  0.1754    3.9358  3.9204  1.9777  1.6395  2.1787 0.6309 1.3185 0.9370 -0.6863  5.0436        False
+        offc_lp  0.1693    3.8263  4.0865  1.8706  1.9175  2.2026 0.6302 1.2977 0.9187 -0.6250  5.0302        False
+        offc_pb  0.1993   15.9186  2.5971  0.0861  0.6219  0.4446 0.2863 0.0000 0.0000 -0.1164  1.0057        False
+      [multi] W -0.9051   -0.8564 -0.8016 -0.9227 -0.8911 -0.8995 0.0382 0.0000 0.0000 -0.9744 -0.8246         True
+[multi] offc_lp  0.5700    1.3709  2.4783  1.1538  0.8263  1.1143 0.2684 0.4362 0.6406  0.1104  2.1182         True
+[multi] offc_pb  0.6669    7.5548 -0.8843  0.5204  0.4168  0.5461 0.2376 0.0000 0.0000  0.0803  1.0118         True

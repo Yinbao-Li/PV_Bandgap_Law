@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "PV_Bandgap_Law: pre-registered tests of topological and bandwidth band-gap laws for halide perovskites"
+authors:
+  - family-names: Li
+    given-names: Yinbao
+repository-code: "https://github.com/Yinbao-Li/PV_Bandgap_Law"
+license: MIT
+date-released: 2026-12-16
+keywords:
+  - halide perovskites
+  - band gap
+  - persistent homology
+  - pre-registration
+  - interpretable machine learning

@@ -1,0 +1,2 @@
+GBM on centred structural terms, leave-one-dataset-out (equal weights)
+hoip 0.398 jarvis 0.729 mp 0.731 alex 0.461 self 0.574  min 0.398

@@ -1,0 +1,10 @@
+law,hoip_fresh_poly,hoip_fresh_sd,jarvis_transfer_poly,jarvis_lofo_poly
+geo A (old),0.486,0.076,0.589,0.546
+geo bridges+offc,0.503,0.06,0.483,0.647
+p,0.571,0.058,0.368,0.38
+p_rel,0.57,0.065,0.375,0.382
+p_bx,0.513,0.057,0.339,0.36
+p_bb,0.506,0.059,0.244,0.08
+p_rel+offc,0.564,0.072,0.51,0.457
+p_bx+offc,0.509,0.072,0.525,0.472
+p+offc,0.56,0.063,0.525,0.49

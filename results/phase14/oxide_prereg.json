@@ -1,0 +1,17 @@
+{
+ "hypotheses": {
+  "O1": "within-formula Spearman(W, gap) < 0 in more formulas than chance (formulas with >=3 polymorphs and non-constant W and gap; one-sided binomial p < 0.05)",
+  "O2": "leave-one-formula-out polymorph R2 (refit on oxide training formulas, formula-centred, no intercept): W-only law beats <p>-only law, 95% formula-bootstrap CI of the difference above 0",
+  "O3": "W-only LOFO polymorph R2 has a 95% formula-bootstrap CI lower bound above 0",
+  "O4": "the oxide W slope (formula-centred OLS on all oxide data) is negative with 95% CI below 0",
+  "descriptive": "halide-frozen v2 coefficients applied unchanged (P1, P2) -- no prediction; W+offc and angle laws LOFO"
+ },
+ "analysis_script_sha256": "0707fd57aa12425ec6c10b5573feeb7f7fa540a20fb651357ee9a066cf65cb53",
+ "features_sha256": "ad027c6d7f743db918aab6001b6170f6cbd76957ca265c41ba4204485b1f3e62",
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 20261215,
+  "unit": "formula"
+ },
+ "gaps_read_before_freeze": false
+}

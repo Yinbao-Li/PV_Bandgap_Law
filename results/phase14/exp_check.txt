@@ -1,0 +1,6 @@
+frozen v2 P2 coefficient -1.030 eV per unit W
+
+pair                          dW  pred dEg  exp dEg  PBE dEg  source
+CsPbI3 gamma -> delta     -0.751     0.773    0.950    0.872  Straus 2019 JACS, same paper, RT
+CsSnI3 B-gamma -> Y       -0.823     0.848    1.220    1.594  Zhang 2014 Sci Rep, same paper, RT
+CsPbI3 gamma -> alpha      0.122    -0.126    0.055   -0.164  Sutton 2018, RT vs 623 K (T-confounded) [not a clean test]

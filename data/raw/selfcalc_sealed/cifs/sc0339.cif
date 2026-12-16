@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_RbPbCl3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   18.95820008
+_cell_length_b   8.67458745
+_cell_length_c   8.67237906
+_cell_angle_alpha   141.58984130
+_cell_angle_beta   149.68430337
+_cell_angle_gamma   30.34527046
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   RbPbCl3
+_chemical_formula_sum   'Rb2 Pb2 Cl6'
+_cell_volume   359.51128940
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Rb  Rb0  1  0.59497625  0.04002045  0.98412508  1
+  Rb  Rb1  1  0.40912798  0.98119796  0.04323888  1
+  Pb  Pb2  1  0.92979758  0.94989082  0.07580036  1
+  Pb  Pb3  1  0.07159012  0.07371247  0.95006850  1
+  Cl  Cl4  1  0.23869410  0.74876081  0.27411053  1
+  Cl  Cl5  1  0.76320957  0.27400536  0.75174078  1
+  Cl  Cl6  1  0.95042879  0.40225872  0.62329500  1
+  Cl  Cl7  1  0.04798996  0.62430309  0.40016756  1
+  Cl  Cl8  1  0.38780889  0.80837990  0.21528618  1
+  Cl  Cl9  1  0.61346221  0.21595891  0.80943558  1

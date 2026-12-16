@@ -1,0 +1,31 @@
+# generated using pymatgen
+data_RbGeBr3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   10.56270941
+_cell_length_b   4.64797289
+_cell_length_c   7.16327944
+_cell_angle_alpha   106.16318889
+_cell_angle_beta   137.74570703
+_cell_angle_gamma   55.07867339
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   RbGeBr3
+_chemical_formula_sum   'Rb1 Ge1 Br3'
+_cell_volume   187.04056259
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Rb  Rb0  1  0.10389283  -0.07641201  -0.08858229  1
+  Ge  Ge1  1  0.62456379  1.18517517  -0.06814979  1
+  Br  Br2  1  0.57072872  0.00486823  0.16390315  1
+  Br  Br3  1  0.05726924  0.79228402  0.33846691  1
+  Br  Br4  1  0.59868322  0.71644419  0.64165269  1

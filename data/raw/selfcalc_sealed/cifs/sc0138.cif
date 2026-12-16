@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_KGeBr3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   7.70758701
+_cell_length_b   7.64774350
+_cell_length_c   8.51722464
+_cell_angle_alpha   64.21806677
+_cell_angle_beta   64.30346034
+_cell_angle_gamma   61.17697599
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KGeBr3
+_chemical_formula_sum   'K2 Ge2 Br6'
+_cell_volume   379.78187917
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.86110115  0.87822282  0.39004819  1
+  K  K1  1  0.13340258  0.13188034  0.60709584  1
+  Ge  Ge2  1  0.68670242  0.69348812  -0.06236064  1
+  Ge  Ge3  1  0.30842084  0.31750767  1.05918483  1
+  Br  Br4  1  0.50075089  0.69698772  0.74867759  1
+  Br  Br5  1  0.04941811  0.51375148  0.74705144  1
+  Br  Br6  1  0.69235483  0.06146931  0.75461310  1
+  Br  Br7  1  0.49521545  0.31382057  0.24764047  1
+  Br  Br8  1  0.30309845  0.94949390  0.24247848  1
+  Br  Br9  1  0.94568542  0.49624947  0.25083824  1

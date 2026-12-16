@@ -1,0 +1,31 @@
+# generated using pymatgen
+data_RbSnI3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   8.44132781
+_cell_length_b   4.79580803
+_cell_length_c   8.94408497
+_cell_angle_alpha   105.55785755
+_cell_angle_beta   117.29976504
+_cell_angle_gamma   55.40080210
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   RbSnI3
+_chemical_formula_sum   'Rb1 Sn1 I3'
+_cell_volume   264.83510818
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Rb  Rb0  1  0.15684805  -0.01332019  -0.29508055  1
+  Sn  Sn1  1  0.80080228  1.03251377  0.08480420  1
+  I  I2  1  0.36087690  0.45632407  0.05222057  1
+  I  I3  1  -0.08890159  0.56006804  0.36069432  1
+  I  I4  1  0.70779450  0.48926323  0.81298688  1

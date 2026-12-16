@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_KPbCl3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   11.07271836
+_cell_length_b   7.93572806
+_cell_length_c   7.70988898
+_cell_angle_alpha   60.93474163
+_cell_angle_beta   45.89740406
+_cell_angle_gamma   44.30834603
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KPbCl3
+_chemical_formula_sum   'K2 Pb2 Cl6'
+_cell_volume   339.71977966
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.27407918  0.45755361  0.48551713  1
+  K  K1  1  0.77448023  0.45694881  0.48512994  1
+  Pb  Pb2  1  0.98646536  0.88381390  0.05946440  1
+  Pb  Pb3  1  0.48664126  0.88407863  0.05969262  1
+  Cl  Cl4  1  0.20837637  0.38274598  -0.01844624  1
+  Cl  Cl5  1  0.84319364  0.74923120  0.56147574  1
+  Cl  Cl6  1  0.34331353  0.74885902  -0.02081728  1
+  Cl  Cl7  1  0.70863512  0.38229216  0.19497248  1
+  Cl  Cl8  1  0.62962705  0.96040064  0.19638232  1
+  Cl  Cl9  1  0.12936091  0.96099145  0.56046490  1

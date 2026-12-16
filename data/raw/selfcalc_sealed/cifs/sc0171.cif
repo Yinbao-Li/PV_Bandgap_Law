@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_KGeI3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   8.07029401
+_cell_length_b   8.07562546
+_cell_length_c   9.10837952
+_cell_angle_alpha   64.04324740
+_cell_angle_beta   64.05577962
+_cell_angle_gamma   60.40668210
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KGeI3
+_chemical_formula_sum   'K2 Ge2 I6'
+_cell_volume   445.12357097
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.86194787  0.87139348  0.40173728  1
+  K  K1  1  0.13292254  0.13752530  0.59867413  1
+  Ge  Ge2  1  0.68361702  0.69131194  -0.05726660  1
+  Ge  Ge3  1  0.31179558  0.31787181  1.05686560  1
+  I  I4  1  0.49049832  0.68467788  0.75486290  1
+  I  I5  1  0.06851828  0.50168031  0.75275778  1
+  I  I6  1  0.67738856  0.07709056  0.75532352  1
+  I  I7  1  0.50472139  0.32439733  0.24537759  1
+  I  I8  1  0.31727461  0.93214216  0.24483065  1
+  I  I9  1  0.92650515  0.50741163  0.24740682  1

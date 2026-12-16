@@ -1,0 +1,31 @@
+# generated using pymatgen
+data_RbSnCl3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   8.73059783
+_cell_length_b   5.44061183
+_cell_length_c   6.68098050
+_cell_angle_alpha   104.44966153
+_cell_angle_beta   125.37135000
+_cell_angle_gamma   48.05391807
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   RbSnCl3
+_chemical_formula_sum   'Rb1 Sn1 Cl3'
+_cell_volume   187.46074132
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Rb  Rb0  1  0.35595319  0.04876963  0.22517124  1
+  Sn  Sn1  1  0.78526583  1.05318969  0.01581010  1
+  Cl  Cl2  1  0.35141275  0.45892924  -0.07762020  1
+  Cl  Cl3  1  -0.09764200  0.38541928  0.29865080  1
+  Cl  Cl4  1  0.62258523  0.38028160  0.63373379  1

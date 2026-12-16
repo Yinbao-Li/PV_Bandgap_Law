@@ -1,0 +1,74 @@
+{
+ "created": "2026-12-11T09:49:15",
+ "laws": {
+  "L1_topo3": {
+   "p": -0.666837,
+   "BX_offc": 1.63982,
+   "BB_min": -0.257866
+  },
+  "L0_geo2": {
+   "BX_offc": 2.009983,
+   "BB_min": -0.501688
+  },
+  "L2_p": {
+   "p": -1.208325
+  },
+  "L3_angle": {
+   "BXB_mean": -0.01159
+  },
+  "L4_geo2b": {
+   "BX_offc": 1.288785,
+   "BXB_mean": -0.0119
+  }
+ },
+ "impute_median": {
+  "p": 0.585581,
+  "p_w": 0.539488,
+  "p_rel": 0.147831,
+  "bBX_offc": 1.141165,
+  "bBXB_mean": 145.894873,
+  "bBB_mean": 5.02289,
+  "links_B": 6.0,
+  "f_bridge": 1.0,
+  "CN_B": 6.0,
+  "bBX_mean": 2.976579,
+  "BX_offc": 1.190933,
+  "BXB_mean": 120.60822,
+  "BB_min": 4.725668
+ },
+ "domain": {
+  "A_OK": [
+   "Ag",
+   "Cs",
+   "Cu",
+   "In",
+   "K",
+   "Li",
+   "Na",
+   "Rb",
+   "Tl",
+   "org"
+  ],
+  "gap_gt": 0,
+  "ehull_primary_max": 0.1,
+  "min_polymorphs": 2,
+  "dedupe": "StructureMatcher vs JARVIS and MP dev structures of the same formula"
+ },
+ "primary": "alexandria_pbe/_alexandria_band_gap",
+ "secondary": "alexandria_pbesol/_alexandria_scan_band_gap",
+ "decision": "L1_topo3 beats L0_geo2 on strict polymorph R2, 95% formula-bootstrap CI of difference > 0",
+ "dev_sets": {
+  "hoip": {
+   "n": 1344,
+   "formulas": 190
+  },
+  "jarvis": {
+   "n": 84,
+   "formulas": 25
+  },
+  "mp": {
+   "n": 89,
+   "formulas": 34
+  }
+ }
+}

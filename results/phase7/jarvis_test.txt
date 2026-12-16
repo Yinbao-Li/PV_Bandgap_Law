@@ -1,0 +1,43 @@
+gap_opt transfer comp          R2 -1.904  poly R2 -0.040  poly R2 (1 slope refit) +0.264  slope -13.77  centred Spearman -0.520
+gap_opt transfer geo           R2 -0.423  poly R2 +0.589  poly R2 (1 slope refit) +0.599  slope 1.15  centred Spearman +0.815
+gap_opt transfer geo_angle_BB  R2 -1.060  poly R2 +0.480  poly R2 (1 slope refit) +0.646  slope 2.03  centred Spearman +0.819
+gap_opt transfer topo1         R2 -0.801  poly R2 +0.368  poly R2 (1 slope refit) +0.406  slope 1.44  centred Spearman +0.663
+gap_opt transfer hybrid        R2 -0.296  poly R2 +0.639  poly R2 (1 slope refit) +0.661  slope 1.23  centred Spearman +0.830
+gap_opt within-formula sign test <p> vs gap: 20/24 negative, median rho -0.95, binomial p 0.00154
+gap_opt within-formula BXB_mean vs gap: 22/24 negative, median rho -0.95
+gap_opt within-formula BB_min vs gap: 20/24 negative, median rho -0.85
+gap_opt within-formula BX_offc vs gap: 2/24 negative, median rho +1.00
+gap_opt LOFO within-formula geometry A    poly R2 +0.546  (n=84, formulas=25)
+gap_opt LOFO within-formula geometry B    poly R2 +0.612  (n=84, formulas=25)
+gap_opt LOFO within-formula topology <p>  poly R2 +0.380  (n=84, formulas=25)
+gap_opt LOFO within-formula hybrid        poly R2 +0.527  (n=84, formulas=25)
+gap_mbj transfer comp          R2 +0.358  poly R2 -0.019  poly R2 (1 slope refit) +0.297  slope -32.20  centred Spearman -0.609
+gap_mbj transfer geo           R2 +0.726  poly R2 +0.357  poly R2 (1 slope refit) +0.371  slope 1.24  centred Spearman +0.765
+gap_mbj transfer geo_angle_BB  R2 +0.622  poly R2 +0.277  poly R2 (1 slope refit) +0.500  slope 3.00  centred Spearman +0.794
+gap_mbj transfer topo1         R2 +0.624  poly R2 +0.018  poly R2 (1 slope refit) +0.028  slope 0.63  centred Spearman +0.397
+gap_mbj transfer hybrid        R2 +0.718  poly R2 +0.349  poly R2 (1 slope refit) +0.392  slope 1.50  centred Spearman +0.693
+gap_mbj within-formula sign test <p> vs gap: 7/10 negative, median rho -1.00, binomial p 0.344
+gap_mbj within-formula BXB_mean vs gap: 8/10 negative, median rho -1.00
+gap_mbj within-formula BB_min vs gap: 8/10 negative, median rho -1.00
+gap_mbj within-formula BX_offc vs gap: 2/10 negative, median rho +1.00
+gap_mbj LOFO within-formula geometry A    poly R2 -0.824  (n=31, formulas=11)
+gap_mbj LOFO within-formula geometry B    poly R2 +0.027  (n=31, formulas=11)
+gap_mbj LOFO within-formula topology <p>  poly R2 -0.501  (n=31, formulas=11)
+gap_mbj LOFO within-formula hybrid        poly R2 -1.279  (n=31, formulas=11)
+
+# post hoc, by connectivity
+HOIP min B-X-B > 120 deg: 0.422 of 1346; BXB_min quartiles [79.6, 88.9, 96.5, 158.3]
+JARVIS min B-X-B quartiles [88.2, 111.8, 164.7, 171.0]
+JARVIS corner-sharing: 72 / 98; formulas with >=2 corner-sharing polymorphs: 17
+gap_opt corner-sharing              n= 58 formulas=17 transfer geo           poly R2 +0.419
+gap_opt corner-sharing              n= 58 formulas=17 transfer geo_angle_BB  poly R2 +0.248
+gap_opt corner-sharing              n= 58 formulas=17 transfer topo1         poly R2 +0.184
+gap_opt corner-sharing              n= 58 formulas=17 transfer hybrid        poly R2 +0.470
+gap_opt corner-sharing: <p> vs gap negative in 14/16 formulas (binomial p 0.00418)
+gap_opt not corner-sharing / mixed: too few polymorph formulas (2)
+gap_mbj corner-sharing              n= 27 formulas=10 transfer geo           poly R2 +0.315
+gap_mbj corner-sharing              n= 27 formulas=10 transfer geo_angle_BB  poly R2 +0.195
+gap_mbj corner-sharing              n= 27 formulas=10 transfer topo1         poly R2 +0.104
+gap_mbj corner-sharing              n= 27 formulas=10 transfer hybrid        poly R2 +0.311
+gap_mbj corner-sharing: <p> vs gap negative in 7/9 formulas (binomial p 0.18)
+gap_mbj not corner-sharing / mixed: too few polymorph formulas (0)

@@ -1,0 +1,10 @@
+HOIP cif found 1346/1346
+HOIP: links per B distribution {0.0: 365, 2.0: 168, 4.0: 352, 6.0: 435, 8.0: 7, 10.0: 14, 12.0: 4, 14.0: 1}
+HOIP: f_bridge median 0.67; true bridge angle median 155.9, min-angle quartiles [85.1, 90.5, 153.6, 180.0]; CN_B median 5.0
+JARVIS: links per B distribution {0.0: 14, 4.0: 7, 6.0: 68, 8.0: 9}
+JARVIS: f_bridge median 1.00; true bridge angle median 169.8, min-angle quartiles [89.6, 148.1, 169.0, 176.0]; CN_B median 6.0
+HOIP 2x2x2 supercell: n=60 atoms 16->124; |d<p>| median 0.0000 max 0.0881 A; corr 0.9993; classes 3->3
+JARVIS primitive cell: n=98 atoms 5->5; |d<p>| median 0.0000 max 0.0000 A; corr 1.0000; classes 2->2
+HOIP target gap_hse: poly R2 geo 0.486, geo_angle_BB 0.482, topo1 0.571, hybrid 0.591
+HOIP target gap_gga: poly R2 geo 0.446, geo_angle_BB 0.448, topo1 0.535, hybrid 0.553
+HOIP corr(gap_hse, gap_gga) 0.996; slope [1.206, 0.358]

@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# large or third-party inputs: fetch with scripts/data/*.py and scripts/setup/*.py
+data/raw/hoip_kim2017/
+data/raw/jarvis/
+data/raw/mp/
+data/raw/alexandria_sealed/*.json
+data/raw/alexandria_sealed/cifs_*/
+data/raw/oxide_sealed/*.json
+data/raw/oxide_sealed/cifs/
+data/raw/aflow_sealed/
+data/raw/bartel2019/
+data/raw/matbench_expt_gap/
+data/pseudo/
+data/pseudo_fr/
+data/qe_soc_work/
+work_qe/
+
+# licensed fonts for figures (not redistributable)
+figures/fonts/
+
+# scratch outputs
+results/phase13_dryrun/
+*.log

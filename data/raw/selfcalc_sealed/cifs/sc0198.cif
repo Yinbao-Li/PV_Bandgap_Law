@@ -1,0 +1,31 @@
+# generated using pymatgen
+data_KPbCl3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   8.27998628
+_cell_length_b   4.33287018
+_cell_length_c   5.90609008
+_cell_angle_alpha   90.17996228
+_cell_angle_beta   116.39088199
+_cell_angle_gamma   74.45788747
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KPbCl3
+_chemical_formula_sum   'K1 Pb1 Cl3'
+_cell_volume   181.20647253
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.08768378  0.36094090  -0.14902723  1
+  Pb  Pb1  1  0.69463588  1.05445621  0.12939060  1
+  Cl  Cl2  1  0.41299943  0.69725580  -0.01353364  1
+  Cl  Cl3  1  -0.03053714  0.41483556  0.27680011  1
+  Cl  Cl4  1  0.76058005  0.02866904  0.63372464  1

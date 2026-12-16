@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_KSnI3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   6.36611065
+_cell_length_b   6.41911657
+_cell_length_c   12.13895735
+_cell_angle_alpha   90.23517752
+_cell_angle_beta   104.14851402
+_cell_angle_gamma   90.18632472
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KSnI3
+_chemical_formula_sum   'K2 Sn2 I6'
+_cell_volume   480.99978926
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.87466202  0.25753400  0.20383534  1
+  K  K1  1  0.12709813  0.77111864  0.80075326  1
+  Sn  Sn2  1  0.43723430  0.75546211  0.35150132  1
+  Sn  Sn3  1  0.57461125  0.26099233  0.65095688  1
+  I  I4  1  0.70035863  0.25699385  0.90457959  1
+  I  I5  1  0.31570824  0.74582865  0.09791434  1
+  I  I6  1  0.93297490  0.75632523  0.34399921  1
+  I  I7  1  0.07766109  0.26441107  0.65805843  1
+  I  I8  1  0.44118277  0.25435470  0.35089691  1
+  I  I9  1  0.56119759  0.76091583  0.65069458  1

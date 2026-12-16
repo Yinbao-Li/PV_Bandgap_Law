@@ -1,0 +1,31 @@
+# generated using pymatgen
+data_KPbI3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   6.54743670
+_cell_length_b   6.33620716
+_cell_length_c   6.57655971
+_cell_angle_alpha   90.27141601
+_cell_angle_beta   101.21317364
+_cell_angle_gamma   90.19233817
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KPbI3
+_chemical_formula_sum   'K1 Pb1 I3'
+_cell_volume   267.62076681
+_cell_formula_units_Z   1
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.88846049  0.98781834  0.15835215  1
+  Pb  Pb1  1  0.51430034  0.49001186  0.44545247  1
+  I  I2  1  0.01352013  0.49100006  0.45729250  1
+  I  I3  1  0.60430528  0.48845446  0.92277933  1
+  I  I4  1  0.44790030  -0.01018371  0.38519264  1

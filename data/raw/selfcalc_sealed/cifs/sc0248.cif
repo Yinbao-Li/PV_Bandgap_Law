@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_KSnCl3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   7.26225377
+_cell_length_b   6.19310506
+_cell_length_c   8.97263491
+_cell_angle_alpha   71.71076875
+_cell_angle_beta   117.40037625
+_cell_angle_gamma   94.37510364
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   KSnCl3
+_chemical_formula_sum   'K2 Sn2 Cl6'
+_cell_volume   339.06712857
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  1  0.50061519  0.54732456  0.65005285  1
+  K  K1  1  0.28986056  0.23432901  0.15160739  1
+  Sn  Sn2  1  0.69780542  0.87624768  0.05399605  1
+  Sn  Sn3  1  0.92896558  0.98858422  0.56761118  1
+  Cl  Cl4  1  0.97750613  0.64238823  0.82823258  1
+  Cl  Cl5  1  0.21270318  0.17667622  0.77739365  1
+  Cl  Cl6  1  0.59632359  0.10843244  0.57750439  1
+  Cl  Cl7  1  0.71105216  0.28397767  0.08507791  1
+  Cl  Cl8  1  0.07570590  0.78740758  0.30188153  1
+  Cl  Cl9  1  0.55520021  0.73090120  0.27766558  1

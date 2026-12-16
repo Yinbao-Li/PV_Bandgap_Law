@@ -1,0 +1,13 @@
+oxide test: 245 structures / 36 formulas; B counts {'Nb': 53, 'Ti': 53, 'Ta': 38, 'Sn': 37, 'Hf': 32, 'Zr': 32}
+links_B distribution {2.0: 3, 3.0: 1, 4.0: 18, 6.0: 223}
+O1: 32/33 formulas negative, median rho -0.80, p 3.96e-09 -> PASS
+LOFO W          R2 0.452 [0.291, 0.589]
+LOFO p          R2 -0.012 [-0.018, 0.019]
+LOFO W+offc     R2 0.469 [0.324, 0.603]
+LOFO angle      R2 0.432 [0.274, 0.560]
+LOFO offc+angle R2 0.451 [0.314, 0.578]
+O2: R2(W)-R2(p) 0.464 [0.306, 0.595] -> PASS
+O3: W LOFO R2 lower bound 0.291 -> PASS
+O4: oxide W slope -0.552 eV [-0.680, -0.415] -> PASS
+descriptive: halide-frozen P1 on oxides R2 0.255
+descriptive: halide-frozen P2 on oxides R2 0.116
