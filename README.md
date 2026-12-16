@@ -1,6 +1,4 @@
-# PV_Bandgap_Law
-
-**A topological band-gap law that failed its own test, and the physical law that took its place.**
+# A topological band-gap law that failed its own test, and the physical law that took its place
 
 This repository holds the code, features and frozen pre-registrations behind the study
 *"Pre-registered tests turn a topological descriptor into a transferable band-gap law"*.
@@ -10,7 +8,12 @@ compact, interpretable law can predict those differences, and whether it would s
 on data it had never seen.
 
 <p align="center">
-  <img src="figures/fig4.png" width="92%" alt="The bandwidth term W has a slope of about -1 eV in five datasets, including a sealed set of 235 new polymorphs">
+  <img src="figures/bandwidth_law.gif" width="92%" alt="Animation: tilting, stretching and cutting the B-X-B bridges lowers W and, by the frozen law, widens the gap">
+</p>
+
+<p align="center">
+  <a href="https://yinbao-li.github.io/PV_Bandgap_Law/"><b>▶ Try it yourself: interactive explorer</b></a>
+  &nbsp;·&nbsp; drag θ, d and z, and hover over all 2,541 structures
 </p>
 
 ---
@@ -36,27 +39,32 @@ We fitted a random-effects (DerSimonian–Laird) meta-analysis across four datas
 with three density functionals: HSE, OptB88vdW and PBE. Ring persistence turned out to be
 dataset-specific (I² = 0.94). Only a tight-binding **bandwidth term** had the same slope everywhere:
 
-$$
-W \;=\; \frac{z}{6}\,\cos^2\theta_{\mathrm{BXB}}\,\left(\frac{d_{\mathrm{BX}}}{3\ \text{Å}}\right)^{-2},
+```math
+W = \frac{z}{6}\,\cos^{2}\theta_{\mathrm{BXB}}\left(\frac{d_{\mathrm{BX}}}{3\,\mathrm{\mathring{A}}}\right)^{-2},
 \qquad
-\Delta E_g \;\approx\; -1.0\ \text{eV}\times \Delta W
-$$
+\Delta E_{g} \approx -1.0\,\mathrm{eV}\times\Delta W
+```
 
-Here *z* is the number of B–X–B bridges per B site (0–6), θ is the bridge angle and *d* is the B–X bond
-length. For polymorphs of one composition, the pooled slope is **−0.99 eV**
+Here *z* is the number of B–X–B bridges per B site (0–6), θ<sub>BXB</sub> is the bridge
+angle and d<sub>BX</sub> is the B–X bond length. For polymorphs of one composition, the pooled slope is **−0.99 eV**
 (95 % prediction interval −1.19 to −0.79, I² = 0.37).
+
+<p align="center">
+  <img src="figures/fig4.png" width="92%" alt="The bandwidth term W has a slope of about -1 eV in five datasets, including a sealed set of 235 new polymorphs">
+</p>
 
 ### 4. A second pre-registered test, which it passed
 We generated **235 new polymorphs** (27 formulas) with MACE relaxations and computed their gaps
-with Quantum ESPRESSO PBE. The gaps stayed sealed until the bandwidth law was frozen. All three
-primary hypotheses passed:
+with Quantum ESPRESSO PBE. The gaps stayed sealed until the bandwidth law was frozen. The three
+hypotheses about the bandwidth law (H1–H3) all passed, and the fourth, about topology, settled
+the old question:
 
 | Hypothesis (frozen before unsealing) | Result |
 |---|---|
 | H1 · polymorph R² of the frozen W + off-centring law, 95 % CI lower bound > 0.20 | **0.416** [0.223, 0.567] |
 | H2 · W anti-correlates with the gap within formulas (binomial p < 0.05) | **26 / 27** formulas, p = 2 × 10⁻⁷ |
 | H3 · slope inside the development prediction interval [−1.18, −0.80] | **−1.00 eV** [−1.14, −0.86] |
-| H4 · adding a topological term helps | no: ΔR² = −0.13 (topology *hurts*) |
+| H4 · does adding a topological term help? | no: ΔR² = −0.13 [−0.17, −0.09], topology *hurts* |
 
 **Beyond the test:**
 
@@ -74,22 +82,23 @@ dataset-specific signal.
 
 ## Repository map
 
-```
-topo_sr/            Python package: persistent homology, cycle tokens, geometry, models, QE drivers
-scripts/            Every analysis step, named by study phase (see table below)
-  data/             Fetchers for the public datasets (HOIP, JARVIS, MP/Matbench, Alexandria, oxides)
-  setup/            Pseudopotential download, PySR check
-figures/            Figure scripts plus rendered figures (main Figs 2-6, Supplementary Figs S1-S4)
-data/processed/     Derived feature tables for every dataset (unified_*.csv) and HOIP PH/cycle tensors
-data/raw/selfcalc_sealed/   Our 235-polymorph set: CIFs, MACE references, QE-PBE and PBE+SOC gaps
-data/raw/*_sealed/  Target tables of the Alexandria halide and oxide test sets
-data/literature/    Measured polymorph gaps used for the experimental check
-results/phaseN/     Outputs of each phase, including the frozen pre-registrations
-```
+| Folder | Contents |
+|---|---|
+| `topo_sr/` | Python package: persistent homology, cycle tokens, geometry, models, QE drivers |
+| `scripts/` | Every analysis step, named by study phase (table below) |
+| `scripts/data/` | Fetchers for the public datasets |
+| `scripts/setup/` | Pseudopotential download, PySR check |
+| `figures/` | Figure scripts and rendered figures (main Figs 2–6, Supplementary Figs S1–S4, animation) |
+| `docs/` | Interactive explorer (GitHub Pages), its data export and the animation script |
+| `data/processed/` | Feature tables for every dataset (`unified_*.csv`), HOIP PH/cycle tensors |
+| `data/raw/selfcalc_sealed/` | Our 235 polymorphs: CIFs, MACE references, QE-PBE and PBE+SOC gaps |
+| `data/raw/*_sealed/` | Targets of the Alexandria halide and oxide test sets |
+| `data/literature/` | Measured polymorph gaps for the experimental check |
+| `results/phaseN/` | Outputs of each phase, including the frozen pre-registrations |
 
 | Phase | What it does | Main scripts |
 |---|---|---|
-| 4–6 | Persistent homology and cycle models on HOIP; symbolic distillation | `featurize_ph.py`, `featurize_cycles.py`, `run_phase4-6.py`, `consensus_law.py`, `confirm_law.py` |
+| 4–6 | Persistent homology and cycle models on HOIP; symbolic distillation | `featurize_ph.py`, `featurize_cycles.py`, `run_phase4.py`…`run_phase6.py`, `consensus_law.py`, `confirm_law.py` |
 | 7–8 | First external checks (JARVIS), alignment audits, ring definitions | `jarvis_test.py`, `align_audit.py`, `ringdef_test.py`, `scalefree_test.py` |
 | 9 | Cross-dataset development, **pre-registration 1** and the sealed Alexandria test | `dev_cross.py`, `final_prereg.py`, `final_test.py` |
 | 10 | Diagnosis of the failure | `diagnose.py`, `channel_test.py` |
@@ -125,6 +134,8 @@ sha256sum results/phase12/preregistration_v2.json   # compare with results/phase
 sha256sum scripts/final_test_v2.py                  # = "analysis_script_sha256" in preregistration_v2.json
 sha256sum results/phase14/oxide_prereg.json         # compare with results/phase14/oxide_prereg.sha256
 ```
+
+On Windows PowerShell use `Get-FileHash <file>` instead of `sha256sum` (it prints the hash in upper case).
 
 > ⚠️ Do **not** re-run `freeze_prereg_v2.py` or `oxide_test.py --freeze`. They would overwrite
 > the frozen records. The repository stores files byte-for-byte (see `.gitattributes`) so that

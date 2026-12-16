@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A topological band-gap law that failed its own test, and the physical law that took its place</title>
+<meta name="description" content="Interactive companion to PV_Bandgap_Law: explore the bandwidth term W and the band gaps of 2,541 halide-perovskite polymorphs.">
+<style>
+:root{--plane:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;
+  --c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--law:#191919;--oct:#b6d5f8;--octe:#257de0;--x:#f47230}
+@media (prefers-color-scheme:dark){:root{--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;
+  --c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--law:#efefef;--oct:#1b64be;--octe:#84b9f3;--x:#e76624}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:0 0 6px}
+p.lead{color:var(--ink2);font-size:17px;max-width:780px;margin:0 0 14px}
+a{color:var(--c1)}
+.btn{display:inline-block;padding:7px 14px;border:1px solid var(--axis);border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;margin-right:8px;background:var(--surface)}
+.btn:hover{border-color:var(--ink2)}
+section{background:var(--surface);border-radius:14px;padding:22px 22px 18px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px;max-width:820px}
+.grid2{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.15fr);gap:26px;align-items:center}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.ctl{margin:12px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--c1)}
+.big{display:flex;gap:28px;margin:16px 0 6px}
+.big div{font-size:13px;color:var(--ink2)}
+.big b{display:block;font-size:34px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.eq{font-size:15px;color:var(--ink2);margin-top:8px}
+.presets button,.chips button{font:inherit;font-size:13.5px;padding:5px 11px;margin:3px 6px 3px 0;border-radius:999px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--ink2)}
+.chips button{display:inline-flex;align-items:center;gap:7px}
+.chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chips button[aria-pressed=false]{opacity:.45}
+.chips button[aria-pressed=false] i{background:transparent!important;outline:1.5px solid var(--ink2)}
+svg text{fill:var(--ink2);font-size:12px}
+.tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:9;max-width:260px}
+.tip .k{color:var(--ink2)}
+table{border-collapse:collapse;font-size:14px;width:100%;margin-top:10px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th{color:var(--ink2);font-weight:600}
+td i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:760px){.acts{grid-template-columns:1fr 1fr}}
+.act{border:1px solid var(--grid);border-radius:10px;padding:12px}
+.act .n{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.act b{display:block;margin:2px 0 4px}
+.act p{margin:0;font-size:14px;color:var(--ink2)}
+.act.fail{border-left:4px solid var(--c2)} .act.pass{border-left:4px solid var(--c1)}
+details summary{cursor:pointer;color:var(--ink2);font-size:14px}
+footer{color:var(--ink2);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+  <div style="font-size:13px;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase">Halide perovskites · pre-registered tests</div>
+  <h1>A topological band-gap law that failed its own test, and the physical law that took its place</h1>
+  <p class="lead">Polymorphs of one composition can differ in band gap by more than 1&nbsp;eV. A single tight-binding term,
+  the bandwidth proxy <i>W</i>, predicts those differences with the same slope, about −1&nbsp;eV, in five datasets and in a
+  sealed test on 235 polymorphs computed for this study.</p>
+  <a class="btn" href="https://github.com/Yinbao-Li/PV_Bandgap_Law">Code &amp; data on GitHub</a>
+  <a class="btn" href="#data">Explore 2,541 structures</a>
+
+  <section id="play">
+    <h2>Play with the bandwidth term</h2>
+    <p class="sub">A layer of corner-sharing BX<sub>6</sub> octahedra. Tilting bends the B–X–B bridge, stretching lengthens
+    the bond, and cutting bridges lowers the connectivity <i>z</i>. Each move narrows the bands, and the frozen law turns
+    that into a wider gap relative to the untilted cubic layer.</p>
+    <div class="grid2">
+      <svg id="oct" viewBox="-7.6 -7.6 15.2 15.2" role="img" aria-label="Schematic layer of octahedra" style="width:100%;max-width:420px;justify-self:center"></svg>
+      <div>
+        <div class="ctl"><label>B–X–B angle θ <b id="vt"></b></label><input id="t" type="range" min="130" max="180" step="0.5" value="180"></div>
+        <div class="ctl"><label>B–X bond length d <b id="vd"></b></label><input id="d" type="range" min="2.7" max="3.5" step="0.01" value="3.0"></div>
+        <div class="ctl"><label>Bridges per B site z <b id="vz"></b></label><input id="z" type="range" min="0" max="6" step="2" value="6"></div>
+        <div class="big"><div>W<b id="ow"></b></div><div>predicted ΔE<sub>g</sub><b id="oe"></b></div></div>
+        <div class="eq"><i>W</i> = (<i>z</i>/6)·cos²θ·(<i>d</i> / 3 Å)<sup>−2</sup> &nbsp;·&nbsp; ΔE<sub>g</sub> = <span id="coef"></span>&nbsp;eV × ΔW (frozen before sealed test 2)</div>
+        <div class="presets" style="margin-top:12px">
+          <button data-p="180,3.0,6">cubic</button><button data-p="155,3.1,6">tilted 3D</button>
+          <button data-p="150,3.15,4">layered 2D</button><button data-p="160,3.2,2">chains 1D</button><button data-p="180,3.2,0">isolated</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>Every polymorph, one slope</h2>
+    <p class="sub">Each dot is one structure, shown as its difference from the mean of its own composition
+    (ΔW, ΔE<sub>g</sub>). The black line is the law frozen before sealed test 2. Toggle datasets and hover a dot for details.</p>
+    <div class="chips" id="chips"></div>
+    <svg id="sc" viewBox="0 0 860 470" style="width:100%;height:auto;touch-action:none" role="img" aria-label="Scatter of centred W against centred band gap"></svg>
+    <details><summary>Table view: slope per dataset</summary><table id="tbl"></table></details>
+  </section>
+
+  <section>
+    <h2>Does it survive contact with experiment?</h2>
+    <p class="sub">Two polymorph pairs with both gaps measured in the same paper. Prediction = frozen law × ΔW from DFT structures.</p>
+    <svg id="ex" viewBox="0 0 860 190" style="width:100%;height:auto" role="img" aria-label="Predicted, PBE and measured gap differences"></svg>
+  </section>
+
+  <section>
+    <h2>How the law was found and tested</h2>
+    <div class="acts">
+      <div class="act"><div class="n">Act 1</div><b>Topology wins in one dataset</b><p>Ring persistence ⟨p⟩ beats hand-made geometry in 49 of 50 HOIP splits.</p></div>
+      <div class="act fail"><div class="n">Act 2 · sealed test 1</div><b>…and fails outside it</b><p>Pre-registered test on 698 Alexandria structures: ⟨p⟩ scores R² = −0.25.</p></div>
+      <div class="act"><div class="n">Act 3 · diagnosis</div><b>Only W is shared</b><p>Random-effects meta-analysis over 4 datasets and 3 functionals: slope −0.99 eV, I² = 0.37.</p></div>
+      <div class="act pass"><div class="n">Act 4 · sealed test 2</div><b>The law passes</b><p>235 new polymorphs: R² 0.42, 26/27 formulas negative, slope −1.00 eV. Holds with SOC and in oxides.</p></div>
+    </div>
+  </section>
+
+  <footer>Data: HOIP (Kim et al. 2017), JARVIS-DFT, Materials Project via Matbench, Alexandria, and new QE-PBE calculations (this work).
+  Measured gaps: Straus et al. 2019, Zhang et al. 2014. Code MIT, new data CC BY 4.0 · <a href="https://github.com/Yinbao-Li/PV_Bandgap_Law">github.com/Yinbao-Li/PV_Bandgap_Law</a></footer>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const tip = $("#tip"), mn = s => String(s).replace("-", "−");
+let COEF = -1.03;
+const Wf = (z, t, d) => z / 6 * Math.cos(t * Math.PI / 180) ** 2 * (d / 3) ** -2;
+
+/* ---------- octahedra ---------- */
+function drawOct() {
+  const t = +$("#t").value, d = +$("#d").value, z = +$("#z").value, svg = $("#oct");
+  $("#vt").textContent = t.toFixed(1) + "°"; $("#vd").textContent = d.toFixed(2) + " Å"; $("#vz").textContent = z;
+  const w = Wf(z, t, d);
+  $("#ow").textContent = w.toFixed(2);
+  const de = COEF * (w - 1);
+  $("#oe").textContent = (Math.abs(de) < 0.005 ? "+0.00" : (de >= 0 ? "+" : "−") + Math.abs(de).toFixed(2)) + " eV";
+  svg.innerHTML = "";
+  const phi = (180 - t) / 2, s = d * 0.62, a = 2 * s * Math.cos(phi * Math.PI / 180);
+  const cut = (6 - z) / 2, gr = Math.min(cut, 1) * 1.1, gc = Math.min(Math.max(cut - 1, 0), 1) * 1.1, shrink = cut >= 3 ? 0.85 : 1;
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+    const sg = (i + j) % 2 === 0 ? 1 : -1, cx = j * (a + gc + (cut >= 3 ? 0.6 : 0)), cy = i * (a + gr + (cut >= 3 ? 0.6 : 0));
+    const pts = [0, 90, 180, 270].map(g => { const r = (g + sg * phi) * Math.PI / 180; return [cx + s * shrink * Math.cos(r), cy + s * shrink * Math.sin(r)]; });
+    el("polygon", { points: pts.map(p => p.join(",")).join(" "), fill: css("--oct"), stroke: css("--octe"), "stroke-width": 0.09, "stroke-linejoin": "round" }, svg);
+    el("circle", { cx, cy, r: 0.36, fill: css("--ink") }, svg);
+    pts.forEach(p => el("circle", { cx: p[0], cy: p[1], r: 0.24, fill: css("--x"), stroke: css("--surface"), "stroke-width": 0.06 }, svg));
+  }
+}
+["#t", "#d", "#z"].forEach(s => $(s).addEventListener("input", drawOct));
+document.querySelectorAll(".presets button").forEach(b => b.onclick = () => {
+  const [t, d, z] = b.dataset.p.split(",").map(Number);
+  const t0 = +$("#t").value, d0 = +$("#d").value, st = performance.now();
+  $("#z").value = z;
+  (function step(now) { const k = Math.min((now - st) / 450, 1), e = 0.5 - 0.5 * Math.cos(Math.PI * k);
+    $("#t").value = t0 + (t - t0) * e; $("#d").value = d0 + (d - d0) * e; drawOct(); if (k < 1) requestAnimationFrame(step); })(st);
+});
+
+/* ---------- scatter ---------- */
+const COLS = { hoip: "--c1", jarvis: "--c2", mp: "--c3", alex: "--c4", self: "--c5" };
+const SHORT = { hoip: "HOIP · HSE", jarvis: "JARVIS · OptB88vdW", mp: "Materials Project · PBE", alex: "Alexandria · PBE", self: "New polymorphs · PBE (sealed test 2)" };
+let PTS = [], DS = [], on = {};
+const M = { l: 62, r: 20, t: 14, b: 46 }, VW = 860, VH = 470, X = [-1, 0.85], Y = [-1.6, 1.6];
+const sx = v => M.l + (v - X[0]) / (X[1] - X[0]) * (VW - M.l - M.r), sy = v => VH - M.b - (v - Y[0]) / (Y[1] - Y[0]) * (VH - M.t - M.b);
+function drawScatter() {
+  const svg = $("#sc"); svg.innerHTML = "";
+  for (let v = -1; v <= 0.81; v += 0.25) { el("line", { x1: sx(v), x2: sx(v), y1: M.t, y2: VH - M.b, stroke: css("--grid") }, svg); el("text", { x: sx(v), y: VH - M.b + 18, "text-anchor": "middle" }, svg).textContent = v.toFixed(2).replace("-", "−"); }
+  for (let v = -1.5; v <= 1.51; v += 0.5) { el("line", { x1: M.l, x2: VW - M.r, y1: sy(v), y2: sy(v), stroke: css("--grid") }, svg); el("text", { x: M.l - 8, y: sy(v) + 4, "text-anchor": "end" }, svg).textContent = v.toFixed(1).replace("-", "−"); }
+  el("line", { x1: M.l, x2: VW - M.r, y1: VH - M.b, y2: VH - M.b, stroke: css("--axis") }, svg);
+  el("text", { x: (M.l + VW - M.r) / 2, y: VH - 8, "text-anchor": "middle" }, svg).textContent = "ΔW, bandwidth term (formula-centred)";
+  el("text", { x: 16, y: (M.t + VH - M.b) / 2, "text-anchor": "middle", transform: `rotate(-90 16 ${(M.t + VH - M.b) / 2})` }, svg).textContent = "ΔEg, eV (formula-centred)";
+  const g = el("g", {}, svg);
+  PTS.forEach(p => { if (!on[p[0]]) return; p.cx = sx(p[6]); p.cy = sy(Math.max(Y[0], Math.min(Y[1], p[7])));
+    el("circle", { cx: p.cx, cy: p.cy, r: p[0] === "self" ? 3.6 : 2.8, fill: css(COLS[p[0]]), "fill-opacity": p[0] === "self" ? 0.85 : 0.55, stroke: css("--surface"), "stroke-width": 0.8 }, g); });
+  el("line", { x1: sx(X[0]), y1: sy(COEF * X[0]), x2: sx(X[1]), y2: sy(COEF * X[1]), stroke: css("--law"), "stroke-width": 2 }, svg);
+  el("text", { x: sx(0.84), y: sy(1.45), "text-anchor": "end", style: `fill:${css("--ink")};font-size:13px` }, svg).textContent = `frozen law: ΔEg = ${COEF.toFixed(2).replace("-", "−")} × ΔW`;
+  const hl = el("circle", { r: 7, fill: "none", stroke: css("--ink"), "stroke-width": 2, visibility: "hidden" }, svg);
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * VW / r.width, y = (e.clientY - r.top) * VH / r.height;
+    let best = null, bd = 18 * 18;
+    for (const p of PTS) { if (!on[p[0]]) continue; const dd = (p.cx - x) ** 2 + (p.cy - y) ** 2; if (dd < bd) { bd = dd; best = p; } }
+    if (!best) { tip.style.display = "none"; hl.setAttribute("visibility", "hidden"); return; }
+    hl.setAttribute("cx", best.cx); hl.setAttribute("cy", best.cy); hl.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${best[1]}</b>${best[3] ? " · " + best[3] : ""}<br><span class="k">${SHORT[best[0]]}${best[2] ? " · " + best[2] : ""}</span><br>
+      W ${best[4].toFixed(3)} · E<sub>g</sub> ${best[5].toFixed(2)} eV<br>ΔW ${mn(best[6].toFixed(3))} · ΔE<sub>g</sub> ${mn(best[7].toFixed(2))} eV`;
+    tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px";
+  };
+  svg.onpointerleave = () => { tip.style.display = "none"; hl.setAttribute("visibility", "hidden"); };
+}
+function chips() {
+  const c = $("#chips"); c.innerHTML = "";
+  DS.forEach(d => { const b = document.createElement("button"); b.setAttribute("aria-pressed", on[d.key]);
+    b.innerHTML = `<i style="background:${css(COLS[d.key])}"></i>${SHORT[d.key]} <span style="color:var(--ink2)">${d.n.toLocaleString()}</span>`;
+    b.onclick = () => { on[d.key] = !on[d.key]; chips(); drawScatter(); }; c.appendChild(b); });
+  $("#tbl").innerHTML = "<tr><th>Dataset</th><th>Structures</th><th>Formulas</th><th>Slope (eV per unit W)</th></tr>" +
+    DS.map(d => `<tr><td><i style="background:${css(COLS[d.key])}"></i>${SHORT[d.key]}</td><td>${d.n.toLocaleString()}</td><td>${d.formulas}</td><td>${d.slope.toFixed(2).replace("-", "−")}</td></tr>`).join("");
+}
+
+/* ---------- experiment ---------- */
+function drawEx() {
+  const svg = $("#ex"); svg.innerHTML = "";
+  const rows = [["CsPbI₃  γ → δ", 0.773, 0.872, 0.950], ["CsSnI₃  B-γ → Y", 0.848, 1.594, 1.220]];
+  const L = 170, s = v => L + v / 1.8 * (860 - L - 30);
+  [0, 0.5, 1, 1.5].forEach(v => { el("line", { x1: s(v), x2: s(v), y1: 8, y2: 150, stroke: css("--grid") }, svg); el("text", { x: s(v), y: 168, "text-anchor": "middle" }, svg).textContent = v.toFixed(1) + " eV"; });
+  const ser = [["Predicted (frozen law)", "--c1"], ["PBE", "--axis"], ["Measured", "--ink"]];
+  rows.forEach((r, i) => { const y0 = 18 + i * 66;
+    el("text", { x: 0, y: y0 + 26, style: `fill:${css("--ink")};font-size:14px` }, svg).textContent = r[0];
+    ser.forEach((q, k) => { const y = y0 + k * 15, v = r[1 + k];
+      el("rect", { x: L, y, width: s(v) - L, height: 12, rx: 3, fill: css(q[1]) }, svg);
+      el("text", { x: s(v) + 6, y: y + 10.5 }, svg).textContent = "+" + v.toFixed(2); }); });
+  ser.forEach((q, k) => { el("rect", { x: L + k * 190, y: 178, width: 11, height: 11, rx: 2, fill: css(q[1]) }, svg); el("text", { x: L + k * 190 + 17, y: 188 }, svg).textContent = q[0]; });
+  svg.setAttribute("viewBox", "0 0 860 196");
+}
+
+fetch("data.json").then(r => r.json()).then(D => {
+  COEF = D.coef_P2; $("#coef").textContent = COEF.toFixed(2).replace("-", "−");
+  PTS = D.points; DS = D.datasets; DS.forEach(d => on[d.key] = true);
+  drawOct(); chips(); drawScatter(); drawEx();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawOct(); chips(); drawScatter(); drawEx(); });
+</script>
+</body>
+</html>
