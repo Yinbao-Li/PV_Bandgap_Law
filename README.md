@@ -1,11 +1,93 @@
-# A topological band-gap law that failed its own test, and the physical law that took its place
+# Band-gap laws for halide-perovskite polymorphs: a ring-topology term, and what transfers
 
-This repository holds the code, features and frozen pre-registrations behind the study
-*"Pre-registered tests turn a topological descriptor into a transferable band-gap law"*.
-The study is about halide perovskites (ABX₃, B = Ge/Sn/Pb, X = Cl/Br/I). One composition can crystallise in
-several polymorphs, and their band gaps can differ by more than 1 eV. We asked whether a
-compact, interpretable law can predict those differences, and whether it would still hold
-on data it had never seen.
+One composition of a halide perovskite (ABX₃, B = Ge/Sn/Pb, X = Cl/Br/I) can crystallise in
+several polymorphs, and their band gaps can differ by more than 1 eV. Composition-based
+models cannot see this difference. This repository holds the code, features and results of a
+two-stage study of compact, interpretable laws for it.
+
+| | Question | Data | Manuscript |
+|---|---|---|---|
+| [**Part I**](#part-i--persistent-homology-reveals-a-ring-topology-term) | Which structural feature carries the polymorph gap in hybrid perovskites? | HOIP (1,346 hybrid perovskites, HSE) | *Persistent homology reveals a ring-topology term in hybrid-perovskite polymorph band gaps* |
+| [**Part II**](#part-ii--a-topological-law-that-failed-its-own-test-and-the-physical-law-that-took-its-place) | Which effects transfer across datasets, functionals and chemistries? | HOIP, JARVIS, Materials Project, Alexandria, 235 new polymorphs, oxides | in preparation |
+
+---
+
+## Part I · Persistent homology reveals a ring-topology term
+
+We use persistent homology to ask **which** structural feature carries the polymorph band
+gap in hybrid organic–inorganic perovskites. Everything in this part uses the HOIP dataset
+(1,346 structures, 16 organic cations, HSE gaps).
+
+**1. Topology carries information that geometry lacks.** On held-out formulas, a
+gradient-boosting model on composition alone cannot rank polymorphs at all (polymorph R² ≈ 0).
+Adding persistent-homology descriptors raises the polymorph R² to 0.83. That is above
+hand-crafted bond geometry (0.79) and radial distribution functions (0.77). The part of the
+topology that geometry cannot predict still helps (p = 0.037).
+
+**2. The informative topology is the B–X–B ring.** The most persistent loops of the B-site
+sublattice are the corner-sharing B–X–B rings of the octahedral network. In 86 % of 176
+formulas, the polymorph with more persistent rings has the smaller gap (median ρ = −0.65).
+
+<p align="center"><img src="figures/letter/fig1.png" width="92%" alt="Persistent homology adds polymorph information; ring persistence anticorrelates with the gap within formulas"></p>
+
+**3. A seven-term law.** We distilled an additive neural model with symbolic regression into
+one explicit law. It has three composition terms, two ring-topology terms and two
+bond-geometry terms:
+
+```math
+E_g^{\mathrm{HSE}} = c_0 + c_1\sqrt{V_{fu}/Z_X} + c_2\,\chi_X + c_3\,\chi_B
++ c_4\,\langle p\rangle + c_5\,\langle \ell_{\max}/\ell_{\min}\,d^{-1}\rangle
++ c_6\,\delta_{BX} + c_7\ln\theta_{\min}
+```
+
+Here ⟨p⟩ is the mean persistence of the B–X–B rings (c₄ = −0.66 eV Å⁻¹), and the next term
+measures ring irregularity. δ<sub>BX</sub> is the B-site off-centring and θ<sub>min</sub> the
+smallest B–X–B angle.
+
+**4. Validation with chemistry held out of fitting.** The law's form is fixed, and its
+coefficients are refitted on the remaining HOIP data in each fold. The comparison law is the
+same law with the two ring terms removed.
+
+| Held out | Without ring terms | With ring terms (the law) |
+|---|---|---|
+| Formulas (50 splits) | 0.47 | **0.58** |
+| One halide (4 folds) | 0.57 | **0.67** |
+| One metal (3 folds) | 0.48 | **0.61** |
+| One organic cation (16 folds) | 0.48 | **0.56**, 13/16 cations better, p = 0.011 |
+| Cation + halide (64 folds) | 0.60 | **0.63**, 48/64 folds better, p = 7.5 × 10⁻⁵ |
+
+<p align="center"><img src="figures/letter/fig2.png" width="92%" alt="Polymorph R2 under held-out designs, and the gain from the ring terms for each held-out organic cation"></p>
+
+**5. What it does.** For an organic cation it has never seen, the law predicts the gap
+*difference* between two polymorphs with an error of 0.32 eV. The law without ring terms
+gets 0.34 eV and composition alone 0.50 eV (116 of 190 formulas improved, p = 6.5 × 10⁻⁴),
+against a typical polymorph spread of 1 eV. A black-box gradient-boosting model is more
+accurate (0.25 eV). The law gives up that accuracy in exchange for seven named terms with
+known signs.
+
+<p align="center"><img src="figures/letter/fig3.png" width="92%" alt="Predicted versus HSE polymorph gaps for unseen organic cations, per-cation errors, and the MAPbI3 example"></p>
+
+**Scope.** The law covers hybrid (organic A-site) Ge/Sn/Pb chloride, bromide and iodide
+perovskites, HSE gaps, and the structural space of HOIP. It predicts gap differences between
+polymorphs, not absolute gaps, and it does not cover fluorides. Part II tests what happens
+outside this scope.
+
+**Reproduce Part I** (needs only this repository):
+
+```bash
+python scripts/confirm_law.py              # formula, halide and metal splits  -> results/phase6/confirm_law.txt
+python scripts/confirm_law_cation.py       # organic-cation splits             -> results/phase15/confirm_law_cation.txt
+python scripts/demo_polymorph_ranking.py   # polymorph tasks for unseen cations -> results/phase15/demo_ranking.txt
+python figures/letter/make_letter_figs.py  # Figures 1-3 of Part I              -> figures/letter/
+```
+
+---
+
+## Part II · A topological law that failed its own test, and the physical law that took its place
+
+Part I shows a ring-topology term that works inside one dataset. Part II asks whether it,
+or anything else, transfers to other datasets, other functionals and other chemistries.
+Every decisive test was fixed in advance, with checksums, before the gaps were opened.
 
 <p align="center">
   <img src="figures/bandwidth_law.gif" width="92%" alt="Animation: tilting, stretching and cutting the B-X-B bridges lowers W and, by the frozen law, widens the gap">
@@ -16,17 +98,13 @@ on data it had never seen.
   &nbsp;·&nbsp; drag θ, d and z, and hover over all 2,541 structures
 </p>
 
----
+### The story in four acts
 
-## The story in four acts
+#### 1. A topological law (on one dataset)
+This is Part I: on HOIP, the persistence of B–X–B rings, ⟨p⟩, predicts gap differences
+between polymorphs, and a law with ⟨p⟩ beat hand-crafted geometry in **49 of 50** data splits.
 
-### 1. A beautiful topological law (on one dataset)
-We computed element-specific **persistent homology** for 1,346 hybrid perovskites from the
-HOIP database. The persistence of B–X–B rings, ⟨p⟩, turned out to be a strong predictor of
-gap differences between polymorphs. It beat hand-crafted geometry in **49 of 50** data splits,
-and symbolic regression distilled it into a three-term law.
-
-### 2. …which failed a sealed test
+#### 2. …which failed a sealed test
 Before reading a single band gap, we **pre-registered** the test on 698 Alexandria structures
 and fixed the laws, coefficients and pass criteria with SHA-256 checksums. On unsealing, the
 topological law did no better than geometry (R² 0.11 vs 0.12). Ring persistence alone scored
@@ -34,7 +112,7 @@ topological law did no better than geometry (R² 0.11 vs 0.12). Ring persistence
 
 <p align="center"><img src="figures/fig3.png" width="92%" alt="Sealed-test failure of ring persistence and dataset heterogeneity of each effect"></p>
 
-### 3. Diagnosis: only one effect is shared across datasets
+#### 3. Diagnosis: only one effect is shared across datasets
 We fitted a random-effects (DerSimonian–Laird) meta-analysis across four datasets computed
 with three density functionals: HSE, OptB88vdW and PBE. Ring persistence turned out to be
 dataset-specific (I² = 0.94). Only a tight-binding **bandwidth term** had the same slope everywhere:
@@ -53,7 +131,7 @@ angle and d<sub>BX</sub> is the B–X bond length. For polymorphs of one composi
   <img src="figures/fig4.png" width="92%" alt="The bandwidth term W has a slope of about -1 eV in five datasets, including a sealed set of 235 new polymorphs">
 </p>
 
-### 4. A second pre-registered test, which it passed
+#### 4. A second pre-registered test, which it passed
 We generated **235 new polymorphs** (27 formulas) with MACE relaxations and computed their gaps
 with Quantum ESPRESSO PBE. The gaps stayed sealed until the bandwidth law was frozen. The three
 hypotheses about the bandwidth law (H1–H3) all passed, and the fourth, about topology, settled
@@ -80,6 +158,8 @@ dataset-specific signal.
 
 ---
 
+---
+
 ## Repository map
 
 | Folder | Contents |
@@ -88,7 +168,8 @@ dataset-specific signal.
 | `scripts/` | Every analysis step, named by study phase (table below) |
 | `scripts/data/` | Fetchers for the public datasets |
 | `scripts/setup/` | Pseudopotential download, PySR check |
-| `figures/` | Figure scripts and rendered figures (main Figs 2–6, Supplementary Figs S1–S4, animation) |
+| `figures/` | Part II figure scripts and figures (main Figs 2–6, Supplementary Figs S1–S4, animation) |
+| `figures/letter/` | Part I figure script and Figures 1–3 |
 | `docs/` | Interactive explorer (GitHub Pages), its data export and the animation script |
 | `data/processed/` | Feature tables for every dataset (`unified_*.csv`), HOIP PH/cycle tensors |
 | `data/raw/selfcalc_sealed/` | Our 235 polymorphs: CIFs, MACE references, QE-PBE and PBE+SOC gaps |
@@ -98,7 +179,7 @@ dataset-specific signal.
 
 | Phase | What it does | Main scripts |
 |---|---|---|
-| 4–6 | Persistent homology and cycle models on HOIP; symbolic distillation | `featurize_ph.py`, `featurize_cycles.py`, `run_phase4.py`…`run_phase6.py`, `consensus_law.py`, `confirm_law.py` |
+| 4–6 | **Part I.** Persistent homology and cycle models on HOIP; symbolic distillation | `featurize_ph.py`, `featurize_cycles.py`, `run_phase4.py`…`run_phase6.py`, `consensus_law.py`, `confirm_law.py` |
 | 7–8 | First external checks (JARVIS), alignment audits, ring definitions | `jarvis_test.py`, `align_audit.py`, `ringdef_test.py`, `scalefree_test.py` |
 | 9 | Cross-dataset development, **pre-registration 1** and the sealed Alexandria test | `dev_cross.py`, `final_prereg.py`, `final_test.py` |
 | 10 | Diagnosis of the failure | `diagnose.py`, `channel_test.py` |
@@ -106,6 +187,7 @@ dataset-specific signal.
 | 12 | Hierarchical statistics, W sensitivity, **pre-registration 2** | `rework_stats.py`, `rework_wsens.py`, `freeze_prereg_v2.py` |
 | 13 | **Sealed test 2** | `final_test_v2.py` (+ `make_dryrun_gaps.py` for the dry run) |
 | 14 | Model ceiling, SOC, oxides, measured gaps | `rework_v3.py`, `ceiling_v3.py`, `qe_soc_batch.py`, `soc_analysis.py`, `oxide_test.py`, `exp_check.py` |
+| 15 | **Part I.** Organic-cation splits and polymorph tasks | `confirm_law_cation.py`, `demo_polymorph_ranking.py` |
 
 ## Quick start
 
@@ -116,7 +198,7 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements.txt
 ```
 
-**Re-run the decisive test.** This needs only the files in this repository:
+**Re-run Part II's decisive test.** This needs only the files in this repository:
 
 ```bash
 python scripts/final_test_v2.py      # sealed test 2 -> results/phase13/final_test_v2.{txt,json}
@@ -175,7 +257,7 @@ if you reuse the tables.
 
 ## Status and citation
 
-The manuscript is in preparation. Until it is published, please cite the repository:
+Both manuscripts are in preparation. Until they are published, please cite the repository:
 
 ```bibtex
 @misc{li2026pvbandgaplaw,

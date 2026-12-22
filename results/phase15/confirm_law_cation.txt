@@ -1,0 +1,65 @@
+== loco: 16 folds
+                 r2               r2_poly                  mae              
+               mean median    std    mean median    std   mean median    std
+law                                                                         
+comp          0.761  0.786  0.104  -0.011 -0.010  0.037  0.424  0.428  0.079
+geo           0.886  0.905  0.050   0.480  0.473  0.211  0.275  0.271  0.049
+geo1          0.840  0.845  0.066   0.481  0.499  0.201  0.316  0.320  0.057
+geo_angle_BB  0.836  0.841  0.067   0.483  0.526  0.218  0.321  0.321  0.057
+hybrid        0.892  0.904  0.042   0.561  0.536  0.172  0.271  0.264  0.047
+topo          0.836  0.866  0.088   0.526  0.596  0.272  0.323  0.309  0.088
+topo1         0.836  0.864  0.087   0.524  0.597  0.275  0.324  0.309  0.088
+
+per-cation r2_poly
+law               comp    geo   geo1  geo_angle_BB  hybrid   topo  topo1
+fold                                                                    
+(CH3)2CHNH3      0.014  0.175  0.450         0.503   0.508  0.556  0.538
+(CH3)2NH2       -0.013  0.822  0.739         0.755   0.747  0.692  0.685
+(CH3)3NH         0.009  0.386  0.410         0.408   0.479  0.409  0.404
+(CH3)4N          0.058  0.345  0.699         0.733   0.538  0.872  0.873
+C(NH2)3         -0.033  0.524  0.401         0.406   0.586  0.573  0.580
+C3H5N2          -0.031  0.623  0.560         0.580   0.735  0.713  0.710
+C3H6N2          -0.001  0.549  0.570         0.580   0.705  0.704  0.704
+CH3C(NH2)2      -0.017  0.749  0.668         0.681   0.818  0.736  0.730
+CH3CH2CH2CH2NH3  0.033  0.388  0.463         0.446   0.307 -0.309 -0.331
+CH3CH2CH2NH3     0.007  0.558  0.745         0.755   0.533  0.619  0.613
+CH3CH2NH3       -0.000  0.075 -0.039        -0.065   0.342  0.413  0.421
+CH3NH3          -0.021  0.616  0.536         0.548   0.709  0.620  0.615
+HC(NH2)2        -0.008  0.422  0.317         0.253   0.457  0.347  0.351
+NH2NH3          -0.028  0.370  0.346         0.322   0.400  0.425  0.438
+NH4             -0.110  0.775  0.538         0.552   0.790  0.701  0.710
+OHNH3           -0.035  0.300  0.285         0.269   0.322  0.339  0.344
+
+loco    topo1   vs geo           r2       diff -0.0495 CI95 [-0.096, -0.015]  wins 3/16  wilcoxon p 7.6e-03
+loco    topo1   vs geo           r2_poly  diff +0.0442 CI95 [-0.091, +0.164]  wins 10/16  wilcoxon p 3.0e-01
+loco    topo1   vs geo1          r2       diff -0.0031 CI95 [-0.041, +0.028]  wins 8/16  wilcoxon p 9.0e-01
+loco    topo1   vs geo1          r2_poly  diff +0.0434 CI95 [-0.093, +0.149]  wins 12/16  wilcoxon p 4.4e-02
+loco    topo1   vs geo_angle_BB  r2       diff +0.0007 CI95 [-0.036, +0.031]  wins 9/16  wilcoxon p 5.0e-01
+loco    topo1   vs geo_angle_BB  r2_poly  diff +0.0410 CI95 [-0.091, +0.144]  wins 12/16  wilcoxon p 8.3e-02
+loco    hybrid  vs geo           r2       diff +0.0062 CI95 [-0.010, +0.021]  wins 11/16  wilcoxon p 2.1e-01
+loco    hybrid  vs geo           r2_poly  diff +0.0813 CI95 [+0.030, +0.138]  wins 13/16  wilcoxon p 1.1e-02
+loco    topo1   vs comp          r2       diff +0.0758 CI95 [+0.019, +0.120]  wins 14/16  wilcoxon p 7.6e-03
+loco    topo1   vs comp          r2_poly  diff +0.5350 CI95 [+0.383, +0.652]  wins 15/16  wilcoxon p 9.2e-05
+
+== loco_x: 64 folds
+                 r2               r2_poly                  mae              
+               mean median    std    mean median    std   mean median    std
+law                                                                         
+comp         -0.414 -0.098  0.961  -0.011 -0.008  0.035  0.447  0.412  0.128
+geo          -0.212  0.295  1.288  -0.004  0.602  1.947  0.372  0.333  0.162
+geo1         -0.026  0.347  1.130   0.143  0.545  1.038  0.333  0.307  0.130
+geo_angle_BB -0.063  0.314  1.136   0.121  0.562  1.097  0.337  0.303  0.133
+hybrid       -0.148  0.283  1.400   0.233  0.628  1.231  0.352  0.303  0.170
+topo         -0.183  0.379  2.016   0.349  0.563  0.616  0.338  0.300  0.155
+topo1        -0.182  0.378  1.970   0.350  0.565  0.612  0.340  0.300  0.155
+
+loco_x  topo1   vs geo           r2       diff +0.0297 CI95 [-0.371, +0.353]  wins 35/64  wilcoxon p 2.6e-01
+loco_x  topo1   vs geo           r2_poly  diff +0.3534 CI95 [+0.050, +0.803]  wins 39/64  wilcoxon p 1.6e-02
+loco_x  topo1   vs geo1          r2       diff -0.1567 CI95 [-0.460, +0.055]  wins 39/64  wilcoxon p 5.1e-01
+loco_x  topo1   vs geo1          r2_poly  diff +0.2061 CI95 [+0.058, +0.369]  wins 45/64  wilcoxon p 1.7e-03
+loco_x  topo1   vs geo_angle_BB  r2       diff -0.1196 CI95 [-0.430, +0.107]  wins 40/64  wilcoxon p 3.2e-01
+loco_x  topo1   vs geo_angle_BB  r2_poly  diff +0.2281 CI95 [+0.069, +0.414]  wins 43/64  wilcoxon p 1.9e-03
+loco_x  hybrid  vs geo           r2       diff +0.0645 CI95 [-0.094, +0.216]  wins 46/64  wilcoxon p 7.6e-03
+loco_x  hybrid  vs geo           r2_poly  diff +0.2368 CI95 [+0.084, +0.451]  wins 48/64  wilcoxon p 7.5e-05
+loco_x  topo1   vs comp          r2       diff +0.2318 CI95 [-0.254, +0.550]  wins 53/64  wilcoxon p 2.1e-06
+loco_x  topo1   vs comp          r2_poly  diff +0.3606 CI95 [+0.203, +0.504]  wins 49/64  wilcoxon p 6.4e-05

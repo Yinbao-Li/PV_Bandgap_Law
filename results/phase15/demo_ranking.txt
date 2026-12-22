@@ -1,0 +1,19 @@
+Leave-one-cation-out, per held-out formula (>=2 polymorphs)
+        formulas  rho_median  rho_mean  top1_min  chance  pair_acc  dgap_mae
+model                                                                       
+comp         190      -0.180    -0.142     0.126   0.196     0.421     0.500
+geo          190       0.771     0.573     0.500   0.196     0.770     0.339
+topo1        190       0.643     0.477     0.358   0.196     0.742     0.329
+hybrid       190       0.714     0.567     0.442   0.196     0.785     0.319
+gbm          190       0.781     0.605     0.479   0.196     0.816     0.253
+
+rho      hybrid vs geo: mean diff -0.006, better 57 / worse 81 of 190 formulas, wilcoxon p 1.9e-01
+rho      hybrid vs topo1: mean diff +0.090, better 88 / worse 51 of 190 formulas, wilcoxon p 3.0e-03
+rho      hybrid vs gbm: mean diff -0.038, better 67 / worse 78 of 190 formulas, wilcoxon p 9.3e-02
+rho      topo1 vs geo: mean diff -0.096, better 54 / worse 101 of 190 formulas, wilcoxon p 1.9e-03
+pair_acc hybrid vs geo: mean diff +0.015, better 56 / worse 57 of 188 formulas, wilcoxon p 5.4e-01
+pair_acc hybrid vs topo1: mean diff +0.044, better 74 / worse 39 of 188 formulas, wilcoxon p 6.1e-04
+pair_acc hybrid vs gbm: mean diff -0.031, better 48 / worse 73 of 188 formulas, wilcoxon p 3.5e-02
+pair_acc topo1 vs geo: mean diff -0.029, better 56 / worse 80 of 188 formulas, wilcoxon p 7.8e-02
+
+HSE polymorph spread per formula: median 0.99 eV, IQR [0.72, 1.24], max 2.08
