@@ -7,78 +7,85 @@ two-stage study of compact, interpretable laws for it.
 
 | | Question | Data | Manuscript |
 |---|---|---|---|
-| [**Part I**](#part-i--persistent-homology-reveals-a-ring-topology-term) | Which structural feature carries the polymorph gap in hybrid perovskites? | HOIP (1,346 hybrid perovskites, HSE) | *Persistent homology reveals a ring-topology term in hybrid-perovskite polymorph band gaps* |
+| [**Part I**](#part-i--an-interpretable-topological-law) | Which structural feature carries the polymorph gap in hybrid perovskites? | HOIP (1,346 hybrid perovskites, HSE) | *An interpretable topological law for the band gaps of hybrid-perovskite polymorphs* |
 | [**Part II**](#part-ii--a-topological-law-that-failed-its-own-test-and-the-physical-law-that-took-its-place) | Which effects transfer across datasets, functionals and chemistries? | HOIP, JARVIS, Materials Project, Alexandria, 235 new polymorphs, oxides | in preparation |
 
 ---
 
-## Part I · Persistent homology reveals a ring-topology term
+## Part I · An interpretable topological law
 
 We use persistent homology to ask **which** structural feature carries the polymorph band
-gap in hybrid organic–inorganic perovskites. Everything in this part uses the HOIP dataset
-(1,346 structures, 16 organic cations, HSE gaps).
+gap in hybrid organic–inorganic perovskites, and reduce the answer to one variable.
+Everything in this part uses the HOIP dataset (1,346 structures, 192 formulas, 16 organic
+cations, HSE06 gaps). Scores are polymorph R²: the R² after subtracting each formula's mean gap.
 
-**1. Topology carries information that geometry lacks.** On held-out formulas, a
-gradient-boosting model on composition alone cannot rank polymorphs at all (polymorph R² ≈ 0).
-Adding persistent-homology descriptors raises the polymorph R² to 0.83. That is above
-hand-crafted bond geometry (0.79) and radial distribution functions (0.77). The part of the
-topology that geometry cannot predict still helps (p = 0.037).
+**1. The informative topology is the B–X–B ring.** On held-out formulas, gradient boosting on
+composition alone scores about 0. Persistent-homology descriptors raise this to 0.83, against
+0.79 for 14 hand-crafted geometric descriptors. When one group of loops at a time is hidden from
+a cycle model, hiding the B–X–B rings of the octahedral network costs four times more accuracy
+than hiding any other group.
 
-**2. The informative topology is the B–X–B ring.** The most persistent loops of the B-site
-sublattice are the corner-sharing B–X–B rings of the octahedral network. In 86 % of 176
-formulas, the polymorph with more persistent rings has the smaller gap (median ρ = −0.65).
-
-<p align="center"><img src="figures/letter/fig1.png" width="92%" alt="Persistent homology adds polymorph information; ring persistence anticorrelates with the gap within formulas"></p>
-
-**3. A seven-term law.** We distilled an additive neural model with symbolic regression into
-one explicit law. It has three composition terms, two ring-topology terms and two
-bond-geometry terms:
+**2. A law with one structural variable.** Symbolic distillation of an additive cycle model leads to
 
 ```math
-E_g^{\mathrm{HSE}} = c_0 + c_1\sqrt{V_{fu}/Z_X} + c_2\,\chi_X + c_3\,\chi_B
-+ c_4\,\langle p\rangle + c_5\,\langle \ell_{\max}/\ell_{\min}\,d^{-1}\rangle
-+ c_6\,\delta_{BX} + c_7\ln\theta_{\min}
+E_g \approx -2.70 + 0.485\sqrt{V_{\mathrm{fu}}/Z_X} + 1.28\,\chi_X + 0.81\,\chi_B - 1.05\,\langle p\rangle
 ```
 
-Here ⟨p⟩ is the mean persistence of the B–X–B rings (c₄ = −0.66 eV Å⁻¹), and the next term
-measures ring irregularity. δ<sub>BX</sub> is the B-site off-centring and θ<sub>min</sub> the
-smallest B–X–B angle.
+Here ⟨p⟩ is the mean persistence (Å) of the B–X–B rings, V<sub>fu</sub> the volume per formula
+unit, Z<sub>X</sub> the halogen atomic number and χ the electronegativity. Within a formula, the
+gap falls by 1.19 eV per Å of ring persistence. Persistent rings are straight-bridged and open.
 
-**4. Validation with chemistry held out of fitting.** The law's form is fixed, and its
-coefficients are refitted on the remaining HOIP data in each fold. The comparison law is the
-same law with the two ring terms removed.
+<p align="center"><img src="figures/letter/fig1.png" width="92%" alt="Persistent homology adds polymorph information; the gap falls with ring persistence; the ring law compared with the best geometric laws"></p>
 
-| Held out | Without ring terms | With ring terms (the law) |
+**3. One ring variable does the work of two geometric ones.** We searched every one-, two- and
+three-term law built from the 14 geometric descriptors and their logarithms. Ten splits were used
+to select the laws and 50 fresh splits to score them. All laws share the same composition terms.
+
+| Structural terms | Polymorph R² (50 splits) | Ring law better in |
 |---|---|---|
-| Formulas (50 splits) | 0.47 | **0.58** |
-| One halide (4 folds) | 0.57 | **0.67** |
-| One metal (3 folds) | 0.48 | **0.61** |
-| One organic cation (16 folds) | 0.48 | **0.56**, 13/16 cations better, p = 0.011 |
-| Cation + halide (64 folds) | 0.60 | **0.63**, 48/64 folds better, p = 7.5 × 10⁻⁵ |
+| Best single geometric term | 0.476 | **50 / 50** (true for each of the 28 candidates) |
+| Best two geometric terms | 0.568 | 22 / 50 (tie, p = 0.11) |
+| Best three geometric terms | 0.577 | 15 / 50 (ring slightly worse, p < 0.001) |
+| **Ring persistence alone** | **0.560** | – |
+| Best three geometric terms + ring | **0.599** | – |
 
-<p align="center"><img src="figures/letter/fig2.png" width="92%" alt="Polymorph R2 under held-out designs, and the gain from the ring terms for each held-out organic cation"></p>
+Adding the ring to the best three-term law helps in all 50 splits and in all 7 halide and metal
+families. For unseen organic cations the gain is small and not significant (+0.009, p = 0.13).
 
-**5. What it does.** For an organic cation it has never seen, the law predicts the gap
-*difference* between two polymorphs with an error of 0.32 eV. The law without ring terms
-gets 0.34 eV and composition alone 0.50 eV (116 of 190 formulas improved, p = 6.5 × 10⁻⁴),
-against a typical polymorph spread of 1 eV. A black-box gradient-boosting model is more
-accurate (0.25 eV). The law gives up that accuracy in exchange for seven named terms with
-known signs.
+**4. Validation on unseen chemistry.** Whole families are withheld and the coefficients refitted
+on the rest. Values are median polymorph R².
 
-<p align="center"><img src="figures/letter/fig3.png" width="92%" alt="Predicted versus HSE polymorph gaps for unseen organic cations, per-cation errors, and the MAPbI3 example"></p>
+| Held out | Best single geometric term | Best two geometric terms | Ring law |
+|---|---|---|---|
+| Formulas (50 splits) | 0.48 | 0.57 | **0.56** |
+| One halide (4 folds) | 0.51 | 0.63 | **0.60** |
+| One metal (3 folds) | 0.47 | 0.58 | **0.56** |
+| One organic cation (16 folds) | 0.54 | 0.58 | **0.60** |
 
-**Scope.** The law covers hybrid (organic A-site) Ge/Sn/Pb chloride, bromide and iodide
-perovskites, HSE gaps, and the structural space of HOIP. It predicts gap differences between
-polymorphs, not absolute gaps, and it does not cover fluorides. Part II tests what happens
-outside this scope.
+**5. What it does: choosing which polymorphs to calculate.** For 141 unseen formulas with at least
+four polymorphs, computing only the three top-ranked candidates finds the true lowest-gap
+structure in **75 %** of formulas, against 40 % for a random choice, 66 % for the best single
+geometric term and 77 % for the best two. For naming the lowest-gap structure outright, the
+two-term geometric law is better (38 % against 29 %).
 
-**Reproduce Part I** (needs only this repository):
+<p align="center"><img src="figures/letter/fig2.png" width="92%" alt="Polymorph R2 for unseen formulas, halides, metals and cations; predicted against HSE06 gap deviations; excess gap against number of candidates calculated"></p>
+
+**Scope and limits.** The law is established for hybrid (organic A-site) ABX₃ perovskites with
+HSE06 gaps, inside the structural space of HOIP. It fails when fluorides are held out (−0.31), as
+do all the laws tested, and for butylammonium (−0.33). It predicts gap differences between
+polymorphs better than absolute gaps, which are badly offset when Pb is held out. Black-box
+models are more accurate. Part II tests what happens outside this scope.
+
+> **Changed from the first version of this page.** Part I used to lead with a seven-term law and
+> compared it with one hand-picked geometric law. The systematic search above is a stricter
+> comparison, and it replaces that claim. The earlier outputs remain in `results/phase6/` and
+> `results/phase15/`.
+
+**Reproduce Part I** (needs only this repository, under a minute):
 
 ```bash
-python scripts/confirm_law.py              # formula, halide and metal splits  -> results/phase6/confirm_law.txt
-python scripts/confirm_law_cation.py       # organic-cation splits             -> results/phase15/confirm_law_cation.txt
-python scripts/demo_polymorph_ranking.py   # polymorph tasks for unseen cations -> results/phase15/demo_ranking.txt
-python figures/letter/make_letter_figs.py  # Figures 1-3 of Part I              -> figures/letter/
+python scripts/letter_numbers.py           # search, held-out tests, short lists -> results/phase15/letter/
+python figures/letter/make_letter_figs.py  # Figures 1-2 of Part I               -> figures/letter/
 ```
 
 ---
@@ -102,7 +109,7 @@ Every decisive test was fixed in advance, with checksums, before the gaps were o
 
 #### 1. A topological law (on one dataset)
 This is Part I: on HOIP, the persistence of B–X–B rings, ⟨p⟩, predicts gap differences
-between polymorphs, and a law with ⟨p⟩ beat hand-crafted geometry in **49 of 50** data splits.
+between polymorphs, and beats every single hand-crafted geometric descriptor in **50 of 50** data splits.
 
 #### 2. …which failed a sealed test
 Before reading a single band gap, we **pre-registered** the test on 698 Alexandria structures
@@ -169,7 +176,7 @@ dataset-specific signal.
 | `scripts/data/` | Fetchers for the public datasets |
 | `scripts/setup/` | Pseudopotential download, PySR check |
 | `figures/` | Part II figure scripts and figures (main Figs 2–6, Supplementary Figs S1–S4, animation) |
-| `figures/letter/` | Part I figure script and Figures 1–3 |
+| `figures/letter/` | Part I figure script and Figures 1–2 |
 | `docs/` | Interactive explorer (GitHub Pages), its data export and the animation script |
 | `data/processed/` | Feature tables for every dataset (`unified_*.csv`), HOIP PH/cycle tensors |
 | `data/raw/selfcalc_sealed/` | Our 235 polymorphs: CIFs, MACE references, QE-PBE and PBE+SOC gaps |
@@ -187,7 +194,7 @@ dataset-specific signal.
 | 12 | Hierarchical statistics, W sensitivity, **pre-registration 2** | `rework_stats.py`, `rework_wsens.py`, `freeze_prereg_v2.py` |
 | 13 | **Sealed test 2** | `final_test_v2.py` (+ `make_dryrun_gaps.py` for the dry run) |
 | 14 | Model ceiling, SOC, oxides, measured gaps | `rework_v3.py`, `ceiling_v3.py`, `qe_soc_batch.py`, `soc_analysis.py`, `oxide_test.py`, `exp_check.py` |
-| 15 | **Part I.** Organic-cation splits and polymorph tasks | `confirm_law_cation.py`, `demo_polymorph_ranking.py` |
+| 15 | **Part I.** Geometric-law search, unseen chemistry, polymorph short lists | `letter_numbers.py` (earlier: `confirm_law_cation.py`, `demo_polymorph_ranking.py`) |
 
 ## Quick start
 
